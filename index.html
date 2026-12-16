@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Gradmy — Launching Soon. AI & LLM Development, Python Full Stack, Frontend Development, Backend Development, and Digital Marketing. New courses. New skills. New careers."
+    />
+    <title>Gradmy. — Launching Soon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app" class="hero-viewport">
+      <!-- Ambient Background -->
+      <div class="bg-layer" aria-hidden="true">
+        <div class="bg-radial bg-radial--primary"></div>
+        <div class="bg-radial bg-radial--secondary"></div>
+        <div class="bg-grid"></div>
+        <svg class="bg-grain" width="100%" height="100%">
+          <filter id="gradmy-noise">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.8"
+              numOctaves="3"
+              stitchTiles="stitch"
+            />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#gradmy-noise)" />
+        </svg>
+      </div>
+
+      <!-- Main Centered Hero -->
+      <main id="top" class="hero-center">
+        <!-- Brand Pill -->
+        <header class="brand-header" data-anim="logo">
+          <a href="#top" class="gradmy-pill" aria-label="Gradmy Home">
+            <span class="gradmy-pill__word">Gradmy<span class="gradmy-pill__dot">.</span></span>
+          </a>
+        </header>
+
+        <!-- Monumental Headline -->
+        <h1 class="launch-heading" aria-label="Launching Soon">
+          <span class="launch-heading__line">
+            <span class="launch-heading__word launch-heading__word--navy">LAUNCHING</span>
+          </span>
+          <span class="launch-heading__line launch-heading__line--soon">
+            <span class="launch-heading__word launch-heading__word--blue">S</span><svg
+              class="soon-capsule"
+              viewBox="0 0 124 77"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              data-anim="capsule"
+            >
+              <defs>
+                <linearGradient id="soon-capsule-grad" x1="0" y1="0" x2="124" y2="77" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0786C9" />
+                  <stop offset="100%" stop-color="#36A9E8" />
+                </linearGradient>
+              </defs>
+              <rect
+                x="7.5"
+                y="7.5"
+                width="109"
+                height="62"
+                rx="31"
+                stroke="url(#soon-capsule-grad)"
+                stroke-width="15"
+              />
+            </svg><span class="launch-heading__word launch-heading__word--blue">ON</span>
+          </span>
+        </h1>
+
+        <!-- Crossed Ribbons & 5 Course Cards Stage -->
+        <section class="cards-stage" aria-label="Upcoming Learning Tracks">
+          <!-- Crossed Diagonal Marquee Ribbons -->
+          <div class="ribbons-layer" aria-hidden="true">
+            <div class="ribbon ribbon--back" data-anim="ribbon-back">
+              <div class="ribbon__track" data-marquee="left">
+                <span>Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull;&nbsp;</span>
+                <span>Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull;&nbsp;</span>
+              </div>
+            </div>
+            <div class="ribbon ribbon--front" data-anim="ribbon-front">
+              <div class="ribbon__track" data-marquee="right">
+                <span>Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull;&nbsp;</span>
+                <span>Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull; Launching Soon &bull;&nbsp;</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Sleek Laptop Frame Housing the 5 Courses -->
+          <div class="laptop-mockup" data-anim="laptop">
+            <div class="laptop-lid">
+              <div class="laptop-camera" aria-hidden="true"></div>
+              <div class="laptop-screen">
+                <div class="laptop-screen__bar" aria-hidden="true">
+                  <div class="laptop-brand-mini">
+                    <svg
+                      class="laptop-brand-mini__icon"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 36 36"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M18 8L5.5 14L18 20L30.5 14L18 8Z"
+                        fill="#0786C9"
+                      />
+                      <path
+                        d="M10 17.2V22.5C10 24.6 13.6 26.5 18 26.5C22.4 26.5 26 24.6 26 22.5V17.2L18 21.1L10 17.2Z"
+                        fill="#10243B"
+                      />
+                      <path
+                        d="M28 15.2V22.5"
+                        stroke="#36A9E8"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <span class="laptop-brand-mini__name">Gradmy<span class="laptop-brand-mini__dot">.</span></span>
+                  </div>
+                  <div class="laptop-learn-btn">
+                    <span>Start Learning</span>
+                    <svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                </div>
+
+                <!-- Clean Editorial Course Index inside Laptop -->
+                <div class="course-list" role="list">
+                  <div class="course-row course-row--active" role="listitem" data-anim="card">
+                    <div class="course-row__left">
+                      <span class="course-row__num">01</span>
+                      <span class="course-row__title">AI &amp; LLM Development</span>
+                    </div>
+                    <span class="course-row__tag">Core Track</span>
+                  </div>
+
+                  <div class="course-row" role="listitem" data-anim="card">
+                    <div class="course-row__left">
+                      <span class="course-row__num">02</span>
+                      <span class="course-row__title">Python Full Stack</span>
+                    </div>
+                    <span class="course-row__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+
+                  <div class="course-row" role="listitem" data-anim="card">
+                    <div class="course-row__left">
+                      <span class="course-row__num">03</span>
+                      <span class="course-row__title">Frontend Development</span>
+                    </div>
+                    <span class="course-row__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+
+                  <div class="course-row" role="listitem" data-anim="card">
+                    <div class="course-row__left">
+                      <span class="course-row__num">04</span>
+                      <span class="course-row__title">Backend Development</span>
+                    </div>
+                    <span class="course-row__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+
+                  <div class="course-row" role="listitem" data-anim="card">
+                    <div class="course-row__left">
+                      <span class="course-row__num">05</span>
+                      <span class="course-row__title">Digital Marketing</span>
+                    </div>
+                    <span class="course-row__arrow" aria-hidden="true">&rarr;</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="laptop-base" aria-hidden="true">
+              <div class="laptop-notch"></div>
+            </div>
+            <div class="laptop-shadow" aria-hidden="true"></div>
+          </div>
+        </section>
+
+        <!-- Bottom Tagline & CTA Pill -->
+        <footer class="launch-footer">
+          <p class="launch-tagline" data-anim="tagline">
+            New courses. New skills. New careers.
+          </p>
+
+          <div class="cta-magnetic-wrap" data-anim="cta">
+            <button
+              type="button"
+              id="gradmy-cta-btn"
+              class="cta-pill-btn"
+              aria-label="Learn, Build, Grow"
+            >
+              <span class="cta-pill-btn__bg" aria-hidden="true"></span>
+              <span class="cta-pill-btn__text">
+                LEARN <span class="cta-sep">|</span> BUILD <span class="cta-sep">|</span> GROW
+              </span>
+            </button>
+          </div>
+
+          <div
+            id="cta-feedback"
+            class="cta-feedback"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+        </footer>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
