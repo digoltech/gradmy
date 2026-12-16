@@ -1,6 +1,8 @@
 {
   "name": "gradmy",
   "version": "1.0.0",
+  "private": true,
+  "description": "Gradmy coming-soon landing page built with Vite.",
   "main": "src/main.js",
   "type": "module",
   "scripts": {
