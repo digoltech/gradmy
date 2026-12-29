@@ -516,8 +516,10 @@ let tipS='';const tip=t=>{tipS=t;$('tip').textContent=tr(t)};{let id=null,x=0;co
 const glide=(to,ms)=>{if(calm)return scrollTo(0,to);run={from:scrollY,to,t:0,ms}};for(const n of['wheel','touchstart','keydown'])addEventListener(n,()=>run=null,{passive:true});
 const to=(i,u)=>tops[i][0]+tops[i][1]*(i?u:u<.29?u/1.45:.2+(u-.29)/.8875);
 $('turn').addEventListener('click',()=>turned?glide(to(0,.795),15000):glide(to(0,.27),2600));
+document.querySelector('header nav a[href="#about"]')?.addEventListener('click',e=>{e.preventDefault();glide(to(0,.42),1800)});
+addEventListener('enter',()=>{if(location.hash==='#about')setTimeout(()=>glide(to(0,.42),1400),120)});
 const TTL=['Live projects','One-to-one mentoring','Regular feedback','Proof of skill','Career'],CAPS=['Work on real briefs and build your portfolio as you learn.','Get individual guidance from experienced mentors.','Know your progress and what to improve next.','Finish with a certificate and a portfolio to present.','This is the day we prepare you for.'],cap=n=>{if(n===capN)return;capN=n;[...$('jr').children].forEach((e,i)=>e.classList.toggle('now',i<=n));lb.querySelector('h2').textContent=tr(n<0?'From College to Career':TTL[n]);$('cap').textContent=tr(n<0?'Five clear steps, from your degree to your career.':CAPS[n])};
-addEventListener('lang',()=>{const n=capN;capN=-9;cap(n);tip(tipS||'Select any step to hear his story.');$('turn').textContent=tr(turned?'Show the five steps':'See the way forward');numb();if(act>=0){__people.stop();__people.show(act)}bub.textContent=''});const numb=()=>$('num').textContent=LANG==='hi'?`${vids.length} mein se ${act+1}`:`${act+1} of ${vids.length}`;
+addEventListener('lang',()=>{const n=capN;capN=-9;cap(n);tip(tipS||'Select any step to hear his story.');$('turn').textContent=tr(turned?'Show the five steps':'See the way forward');numb();if(act>=0){__people.stop();__people.show(act)}bub.textContent=''});const numb=()=>$('num').textContent=`${act+1} of ${vids.length}`;
 /* where are you stuck */
 const spots=[...document.querySelectorAll('#spots button')],adv=[...advice.children],pickSpot=i=>{spots.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));adv.forEach((e,j)=>e.classList.toggle('now',j===i));if(stuC.root.visible){stuC.talk=.9;stuC.glad=1.2;stuC.mood='open'}};spots.forEach((b,i)=>b.addEventListener('click',()=>pickSpot(i)));pickSpot(0);
 /* courses: a click selects at once and stays; pointing previews; scrolling walks through */
@@ -525,7 +527,7 @@ const choose=(i,l)=>{const f=CF.findIndex(f=>f[0]===i);off=f-raw;lock=l;if(l)set
 tabs.forEach((b,i)=>{b.addEventListener('click',()=>{clearTimeout(aim);choose(i,true)});b.addEventListener('keydown',e=>{const n={ArrowDown:i+1,ArrowRight:i+1,ArrowUp:i-1,ArrowLeft:i-1,Home:0,End:COURSES.length-1}[e.key];if(n===undefined)return;e.preventDefault();e.stopPropagation();const j=(n+COURSES.length)%COURSES.length;tabs[j].focus({preventScroll:true});choose(j,true)})});
 li.forEach((e,i)=>e.firstElementChild.addEventListener('click',()=>glide(to(1,.7*(i+.75)/4),900)));days.forEach((e,i)=>e.firstElementChild.addEventListener('click',()=>glide(to(5,.03+.7*(i+.5)/6),800)));
 /* when each part's words come and go, in page parts */
-const SHOW=[[-1,-.5,.835,.86],[.94,.995,1.7,1.76],[1.9,1.99,2.74,2.78],[2.9,2.99,3.46,3.54],[3.92,3.99,4.74,4.82],[4.9,4.99,5.71,5.77],[5.93,5.99,6.72,6.79]];
+const SHOW=[[-1,-.5,.96,.995],[.94,.995,1.7,1.76],[1.9,1.99,2.74,2.78],[2.9,2.99,3.46,3.54],[3.92,3.99,4.74,4.82],[4.9,4.99,5.71,5.77],[5.93,5.99,6.72,6.79]];
 
 /* the videos: arrows, a click on a side card, a swipe. All of them only move the page */
 let slide_=0,side_=-1;const person=i=>{const n=vids.length;let d=((i-Math.max(0,act))%n+n)%n;if(d>n/2)d-=n;if(d)side_=Math.sign(d);slide_+=d};$('prev').addEventListener('click',()=>person((act+vids.length-1)%vids.length));$('next').addEventListener('click',()=>person((act+1)%vids.length));
@@ -607,7 +609,7 @@ const ivGo=(dt,inD,met)=>{const n=Math.min(IVP.length-1,Math.floor(cl((goal-6.01
  ivMix+=((ivM?1:0)-ivMix)*(calm?1:1-Math.exp(-dt*7));ivBody.color.lerpColors(ivCol[0],ivCol[1],ivMix);ivBody.emissive.copy(ivBody.color).multiplyScalar(.16);const lm=ivMix>.5?1:0;if(lm!==ivLm){ivLm=lm;ivLabel(lm)}
  ivTiles.forEach((t,j)=>{const on=ivM&&j<=ivQ?1:0;if(calm)t.s=on;else{t.v+=((on-t.s)*190-t.v*15)*Math.min(dt,.03);t.s=Math.max(0,t.s+t.v*Math.min(dt,.03))}t.g.visible=t.s>.02;t.g.scale.setScalar(Math.max(.001,.155*t.s));t.g.rotation.y=(1-t.s)*3+(calm?0:Math.sin(time*1.1+j)*.10)});
  /* he sits behind the table, so his place is worked out in the tilted space of the table */
- const c=Math.cos(IVT),s=Math.sin(IVT),z=-.62,x=X-.46*k;wear(stuC,ivM?'interview':'fresher');front(stuC,x,Y,k*SHT,0,IVT);stuC.root.position.set(x,H-Y-z*s*k,z*c*k);stuC.set(met?'hi':'desk',{...(met?POSE.hi:IVZ[ivM][ivQ]),hy:IVH});stuC.eye=ivM&&ivQ===0&&!met&&ivTk<.4?[.75,.05]:null;
+ const c=Math.cos(IVT),s=Math.sin(IVT),z=-.62,x=X-.46*k;wear(stuC,ivM?'job':'fresher');front(stuC,x,Y,k*SHT,0,IVT);stuC.root.position.set(x,H-Y-z*s*k,z*c*k);stuC.set(met?'hi':'desk',{...(met?POSE.hi:IVZ[ivM][ivQ]),hy:IVH});stuC.eye=ivM&&ivQ===0&&!met&&ivTk<.4?[.75,.05]:null;
  if(ivTk>0){ivTk-=dt;stuC.talk=Math.max(stuC.talk,.12)}const hy=Y-(1.74+IVH)*c*k+z*s*k;showS(stuC,x,Y-.66*k,Y-.66*k-hy,.30);
  const w=ivB.offsetWidth/2,bx=cl(x,r.left+w,r.right-w);ivB.style.transform=`translate(-50%,-100%) translate(${(bx-r.left).toFixed(1)}px,${(hy-r.top-16).toFixed(1)}px)`;ivB.style.setProperty('--t',(x-bx+w).toFixed(1)+'px')},
 ivOff=()=>{if(!ivG.visible)return;ivG.visible=false;ivStep=-1;ivOv=null;ivTiles.forEach(t=>{t.s=t.v=0})};
@@ -703,7 +705,7 @@ function frame(now){requestAnimationFrame(frame);setOff();const half_=window.__f
  if(T0)flowTo(G0,T0,isIn?0:rate,dt);const c0=mid(G0);lx=c0.x;ly=c0.y;gw=c0.w;gh=c0.h;
  /* while the first glass is a door or the whole world, a second one stays with the mouse */
  const two=mouse&&px!==null&&(door||isIn||grow>.02)&&!tileHit?.stu&&!(tileHit&&tileHit.sk!==undefined)&&(hotEl||!hero||grow>.02)&&scrollY<tops[8][0]+tops[8][1]&&!document.elementFromPoint(px,py)?.closest?.('#shelf');amt=calm?(two?1:0):cl(amt+(two?dt*6:-dt*8));if(two)flowTo(G1,cursor(),amt<.05?0:17,dt);
- light(two||user&&mouse?hotEl:null);
+ light(!hotEl?.closest?.('#shelf')&&(two||!isIn&&user&&mouse)?hotEl:null);
  cv.style.cursor=sDrag?'grabbing':hero&&p<.86&&tileHit&&!held?'pointer':p<.2?'':grab?'grabbing':near_>=0?'grab':tileHit?'pointer':'default';
  const g2=Math.pow(grow,1.7);let n=0;const put=(x,y,w,h,r)=>{if(n<NB){X.B.value[n].set(x*dpr,y*dpr,Math.max(1,w)*dpr,Math.max(1,h)*dpr);X.Q.value[n++]=Math.min(r,w,h)*dpr}},rect=(e,r)=>{const b=e.getBoundingClientRect();if(b.right>0&&b.left<W&&b.top<H&&b.bottom>0)put(b.left+b.width/2,b.top+b.height/2,b.width/2,b.height/2,r)};
  const F=turnTo(box(W/2,H/2,W*.72,H*.8,H*.3).q,G0.q);let bx0=W,by0=H,bx1=0,by1=0;const send=(o,G,w,s)=>{const c=mid(G);for(let i=0;i<4;i++){const x=mix(c.x+(G.q[i*2]-c.x)*s,F[i*2],w),y=mix(c.y+(G.q[i*2+1]-c.y)*s,F[i*2+1],w),r=mix(G.r*s,H*.3,w);X.P.value[o*4+i].set(x*dpr,y*dpr);X.Qr.value[o]=r*dpr;bx0=Math.min(bx0,x-r);by0=Math.min(by0,y-r);bx1=Math.max(bx1,x+r);by1=Math.max(by1,y+r)}return cl(thin(G)*s*.42/(H*.044),.06,1)};
