@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomeLoader from '../components/HomeLoader.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Gradmy | Practical skills for your career" htmlClass="load" preloadMascot={true}>
+  <canvas
+    id="c"
+    aria-label="Gravo, the Gradmy mascot, walks up stairs that go round for ever, marked apply, wait, interview, no call, try again. As you scroll, the Gradmy building rises. He goes in, climbs five floors, practice, mentor, live project, portfolio and career, and on the roof he walks through the G of the Gradmy logo."
+  ></canvas>
+  <HomeLoader />
+  <Header />
+  <main>
+    <section id="top">
+      <div class="in">
+        <div class="lay" id="la">
+          <p class="tg">Building Skills. Creating Confidence.</p>
+          <h1>From College to Career</h1>
+          <div class="side">
+            <div class="row">
+              <a class="btn go" href="#book">Book a free demo</a>
+              <button class="btn line" id="turn" type="button">See the way forward</button>
+            </div>
+            <p class="tip" id="tip" role="status">Select any step to hear his story.</p>
+          </div>
+        </div>
+        <div class="lay" id="lb">
+          <h2>From College to Career</h2>
+          <div class="side">
+            <p id="cap">Five clear steps, from your degree to your career.</p>
+            <ol id="jr"><li>Practice</li><li>Mentor</li><li>Live projects</li><li>Portfolio</li><li>Career</li></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="why" inert aria-hidden="true" class="on-blue">
+      <div class="in">
+        <div class="say">
+          <h2>Why choose Gradmy?</h2>
+          <p>College gives you the theory. Guided practice makes it useful at work.</p>
+        </div>
+        <ol>
+          <li><button type="button"><b>Live projects</b><span>Work on real briefs and build your portfolio as you learn.</span></button></li>
+          <li><button type="button"><b>One-to-one mentoring</b><span>Get individual guidance from experienced mentors.</span></button></li>
+          <li><button type="button"><b>Regular feedback</b><span>Know your progress and what to improve next.</span></button></li>
+          <li><button type="button"><b>Proof of skill</b><span>Finish with a certificate and a portfolio to present.</span></button></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="seniors" class="on-blue">
+      <div class="in">
+        <h2>Hear from our students</h2>
+        <div id="stage" aria-hidden="true"></div>
+        <div id="voice">
+          <p id="said" aria-live="polite"></p>
+          <div class="row">
+            <button class="arr" id="prev" type="button" aria-label="Previous student">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg>
+            </button>
+            <button class="arr" id="next" type="button" aria-label="Next student">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg>
+            </button>
+            <p id="num"></p>
+          </div>
+        </div>
+        <div id="cards"></div>
+      </div>
+    </section>
+
+    <section id="bridge" inert aria-hidden="true" class="on-blue">
+      <div class="in">
+        <h2>From college to a career, one real skill at a time</h2>
+        <ol id="bsk">
+          <li><h3>There is a gap</h3><p><b>College gives you</b>A degree and the theory.</p><p><b>A career also asks for</b>Real, practical skills.</p></li>
+          <li><h3>Real tools</h3><p><b>In college</b>You learn about the tools.</p><p><b>With Gradmy</b>You use them on practical tasks.</p></li>
+          <li><h3>Problem solving</h3><p><b>In college</b>The question has one correct answer.</p><p><b>With Gradmy</b>A real brief teaches you to find your own.</p></li>
+          <li><h3>Deadlines</h3><p><b>In college</b>An assignment can be submitted late.</p><p><b>With Gradmy</b>A live project teaches you to deliver on time.</p></li>
+          <li><h3>Presenting your work</h3><p><b>In college</b>Your marks speak for you.</p><p><b>With Gradmy</b>You learn to show and explain your own work.</p></li>
+          <li><h3>The gap is closed</h3><p><b>You started with</b>A degree.</p><p><b>You now have</b>Real skills to show an employer.</p></li>
+        </ol>
+        <div id="bch" role="group" aria-label="Real skills">
+          <button type="button">Real tools</button>
+          <button type="button">Problem solving</button>
+          <button type="button">Deadlines</button>
+          <button type="button">Presenting</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="stuck" inert aria-hidden="true" class="on-blue">
+      <div class="in">
+        <div class="say">
+          <h2>What is holding you back?</h2>
+          <p>Select your challenge to see a practical first step.</p>
+          <div id="spots" role="group" aria-label="What is holding you back"></div>
+        </div>
+        <div id="advice" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="courses" class="on-blue">
+      <div class="in">
+        <div class="say">
+          <h2>Our courses</h2>
+          <div id="ctabs" role="group" aria-label="Our courses"></div>
+        </div>
+        <div id="cwin">
+          <div id="cstage" aria-hidden="true"></div>
+          <div id="shelf"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="climb" inert aria-hidden="true" class="on-blue">
+      <div class="in">
+        <div class="say">
+          <h2>Your learning path</h2>
+          <ol>
+            <li><button type="button"><i>1</i><b>Free demo class</b><span><u>Attend a class, meet the mentors and ask your questions.</u></span></button></li>
+            <li><button type="button"><i>2</i><b>Foundation</b><span><u>Learn the core concepts and tools through hands-on exercises.</u></span></button></li>
+            <li><button type="button"><i>3</i><b>Guided tasks</b><span><u>Apply each concept in short, practical assignments.</u></span></button></li>
+            <li><button type="button"><i>4</i><b>Live project</b><span><u>Work on a real brief, with a deadline and mentor support.</u></span></button></li>
+            <li><button type="button"><i>5</i><b>Review and feedback</b><span><u>Improve your work with detailed comments from your mentor.</u></span></button></li>
+            <li><button type="button"><i>6</i><b>Portfolio and certificate</b><span><u>Present your best work to employers with confidence.</u></span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="day" class="on-blue">
+      <div class="in">
+        <div id="ivh">
+          <h2>Same degree. Two interviews.</h2>
+          <p>You are the interviewer. Ask a question and compare the answers.</p>
+        </div>
+        <div id="ivm" role="group" aria-label="Choose the candidate">
+          <button type="button" aria-pressed="true">With a degree only</button>
+          <button type="button" aria-pressed="false">With Gradmy skills</button>
+        </div>
+        <div id="ivq" role="group" aria-label="Ask a question">
+          <button type="button" aria-pressed="true">Do you have any experience?</button>
+          <button type="button" aria-pressed="false">Tell me about a problem you solved.</button>
+          <button type="button" aria-pressed="false">How do you take feedback?</button>
+          <button type="button" aria-pressed="false">How did the interview end?</button>
+        </div>
+        <div id="ivs"><p id="ivb" aria-live="polite"></p></div>
+        <ol id="ivt">
+          <li><h3>Do you have any experience?</h3><p><b>With a degree only</b><span>No, I am a fresher.</span></p><p><b>With Gradmy skills</b><span>Yes. May I show you my project?</span></p></li>
+          <li><h3>Tell me about a problem you solved.</h3><p><b>With a degree only</b><span>We studied problem solving in theory.</span></p><p><b>With Gradmy skills</b><span>This page was slow. I found the cause and fixed it.</span></p></li>
+          <li><h3>How do you take feedback?</h3><p><b>With a degree only</b><span>I have not worked with a mentor yet.</span></p><p><b>With Gradmy skills</b><span>My mentor reviewed my work, and I improved it.</span></p></li>
+          <li><h3>How did the interview end?</h3><p><b>With a degree only</b><span>They said, “We will call you.”</span></p><p><b>With Gradmy skills</b><span>They asked, “When can you join?”</span></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ask" class="on-blue free">
+      <div class="wrap even">
+        <div>
+          <h2 class="mid">Frequently asked questions</h2>
+          <p class="lead">Clear answers for students and parents.</p>
+        </div>
+        <div id="faq" class="flow">
+          <details open><summary>I already have a degree. Why should I take a course?</summary><p>Your degree shows what you have studied. Employers also want to see what you can do. Our courses add practical skills, projects and a portfolio to your qualification.</p></details>
+          <details><summary>Do I need a computer background?</summary><p>That depends on the course. Attend the free demo and tell us about your education. We will suggest a suitable course, and tell you honestly if one does not suit you.</p></details>
+          <details><summary>Do you guarantee a career?</summary><p>No institute can honestly guarantee employment. We prepare you with practical training, live projects, a portfolio and clear examples to discuss in interviews.</p></details>
+          <details><summary>Can my parents attend the demo class?</summary><p>Yes, parents are welcome. They can see the class and discuss fees, timings and course details with us.</p></details>
+          <details><summary>How long are the courses?</summary><p>It depends on the course. Attend the free demo or call us for the current duration, timings and batch dates.</p></details>
+          <details><summary>Where is Gradmy located?</summary><p>Central Hub, 100 Feet Road, Indira Gandhi Marg, Anand. <a href="https://www.google.com/maps/search/?api=1&query=Central+Hub+Indira+Gandhi+Marg+100+Ft+Road+Anand+Gujarat+388001" target="_blank" rel="noopener">Open in Maps</a></p></details>
+        </div>
+      </div>
+    </section>
+
+    <section id="book" class="on-blue free">
+      <div class="wrap">
+        <div>
+          <h2>Book your free demo class</h2>
+          <p class="lead">Attend one class in Anand, meet the mentors and find the course that suits you. Then decide whether to join.</p>
+          <p class="call">Prefer to talk? <a href="tel:+919879662889">Call +91 98796 62889</a></p>
+        </div>
+        <form id="form" class="flow" novalidate>
+          <div id="fields" style="display:grid;gap:18px">
+            <label for="name">Full name<input id="name" name="name" autocomplete="name" aria-describedby="e-name" /><span class="err" id="e-name"></span></label>
+            <label for="phone">Phone number<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone" /><span class="err" id="e-phone"></span></label>
+            <label for="course">Course<select id="course" name="course"><option value="">I need guidance</option></select></label>
+            <button class="btn" type="submit">Book my free demo class</button>
+            <p class="note">Design preview: this form does not send your details yet.</p>
+          </div>
+          <div id="done" hidden tabindex="-1">
+            <h3 id="hi"></h3>
+            <p id="sum"></p>
+            <button class="btn" type="button" id="again">Edit my details</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <dialog id="cd">
+      <button type="button" id="cdx" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+      </button>
+      <div id="cdin"></div>
+    </dialog>
+  </main>
+  <Footer />
+  <script is:inline src="/scripts/home-data.js"></script>
+  <script src="../scripts/scene.js"></script>
+</BaseLayout>
