@@ -1,0 +1,38 @@
+---
+import '../styles/playground.css';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Coding Playground | Gradmy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
+  </head>
+  <body>
+<div id="world" aria-hidden="true"></div>
+<header><a class="mark" href="/">Gradmy</a><ol id="rail" aria-label="Your progress"></ol><a class="btn" href="/courses/frontend-development#book">Book a free demo</a></header>
+<main>
+<div id="stage"><div id="site"><i></i><i></i><i></i><i></i><i></i><i></i><div id="bar"><s></s><s></s><s></s><span id="addr"></span></div><div id="shop"></div></div><canvas class="float" width="420" height="420"></canvas><canvas class="float" width="420" height="420"></canvas><canvas class="float" width="420" height="420"></canvas></div>
+<section id="start" class="panel"><h1>Build your first website</h1><p class="lede">Write a little real code and watch this shop change. It takes a few minutes, and you do not need to know anything yet.</p>
+<form id="go" novalidate><label for="who">Your first name<input id="who" autocomplete="given-name" maxlength="14"></label><button class="btn" type="submit">Start building</button></form></section>
+<section id="work" class="panel" hidden><div id="task" tabindex="-1"><h2 id="tt"></h2><p id="tp"></p></div>
+<div id="ed"><div id="tab"><b id="file"></b><button type="button" id="reset">Reset</button></div><div id="code"><ol id="nums" aria-hidden="true"></ol><div id="lay"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Code editor"></textarea></div></div></div>
+<div id="picks" role="group" aria-label="Quick choices"></div>
+<div id="note" hidden><b>Mentor’s note</b><p id="nt"></p></div>
+<div id="quiz" hidden></div>
+<div id="foot"><p id="say" role="status"></p>
+<div class="row"><button class="btn" type="button" id="next">Next step</button><button class="plain" type="button" id="show">Show me</button><button class="plain" type="button" id="back">Back</button></div></div></section>
+<section id="end" class="panel" hidden><h2 id="et" tabindex="-1"></h2><p class="lede">You used HTML, CSS, JavaScript and React. In the Frontend course you spend 14 weeks building real projects like this, with a mentor beside you.</p>
+<div class="row"><button class="btn" type="button" id="save">Save my picture</button><a class="btn line" href="/courses/frontend-development#book">Book a free demo</a></div><p id="sv" role="status"></p><div class="row small"><button class="plain" type="button" id="more">Keep changing my website</button><button class="plain" type="button" id="again">Start again</button></div></section>
+<figure id="pic" hidden><img id="img" alt=""></figure>
+</main><div id="ball" aria-hidden="true"></div><div id="lens" aria-hidden="true"></div>
+    <script src="../scripts/playground.js"></script>
+  </body>
+</html>
