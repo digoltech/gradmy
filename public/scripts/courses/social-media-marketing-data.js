@@ -2,7 +2,7 @@
 const LIVE=(e,{n,V,L,add,up})=>{const P=e.querySelectorAll('path'),U=e.querySelector('ul'),O=e.querySelector('output');const d=()=>{const S=V.slice(-8),m=Math.max(...S)*1.1,q=S.map((v,i)=>`${i/7*300} ${106-v/m*100}`).join('L');P[1].setAttribute('d','M'+q);P[0].setAttribute('d',`M0 110L${q}L300 110Z`);O.textContent=n.toLocaleString('en-IN');U.innerHTML=L.slice(-5).map(([a,b])=>`<li>${a}<b>${b}</b></li>`).join('')};e.querySelector('button').onclick=()=>{n+=up();V.push(V[V.length-1]+3+Math.round(Math.random()*12));L.push(add());d()};d()};
 const FLOW=(e,done)=>{const L=[...e.querySelectorAll('li')],b=e.querySelector('button');let t=0;b.onclick=()=>{clearInterval(t);let i=0;L.forEach(l=>l.className='');const s=()=>{if(i>=L.length){clearInterval(t);b.textContent='Run it again';done?.();return}L[i++].className='on'};s();t=setInterval(s,650)}};
 /* ---- everything that changes from course to course is in this file and in work-social.js (the 3D story) ---- */
-const COURSE={name:'Social Media Marketing',
+const COURSE={name:'Social Media Marketing',weeks:'3 months',
 steps:[['Empty page','It starts with an empty page','A cafe near the college wants students to know about it. You now look after its page.'],
 ['Plan','You plan the whole month','Each day gets a purpose: teach, show, offer or talk. Press the calendar to see it move.'],
 ['Create','You make the post','AI suggests a few captions. You choose one, correct it, and design the picture.'],
