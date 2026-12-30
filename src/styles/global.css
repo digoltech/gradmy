@@ -256,3 +256,8 @@ body>:where(#fwrap)>footer#foot{position:sticky;top:0}
 ::-webkit-scrollbar-thumb{background:#1d4ed8;border-radius:999px;border:2px solid #eef0f4}
 ::-webkit-scrollbar-thumb:hover{background:#1e3a8a}
 #cards::-webkit-scrollbar{display:none}
+body.past-day header{background:linear-gradient(#1d4ed8e6 68%,#1d4ed800)}
+body>:where(#fwrap)>footer#foot{padding-top:clamp(88px,11vh,114px)}
+.vid .btn{width:100%;min-height:46px;padding:0 12px!important;font-size:clamp(12.5px,1vw,15.5px)!important;white-space:nowrap;justify-content:center;text-align:center}
+.mark.lit{--lgb:#fff}.mark.lit small{color:#dbe6ff}
+@media(min-width:901px) and (max-height:840px){#courses .in{padding-top:clamp(72px,9.5vh,92px);padding-bottom:clamp(14px,2.2vh,22px);gap:clamp(10px,1.8vh,16px)}#courses .say{gap:10px}#courses h2{font-size:clamp(28px,min(3.8vw,6vh),54px)}#cwin{padding:10px}.cs{padding:clamp(16px,2.4vh,26px) clamp(22px,2.3vw,34px) clamp(18px,2.6vh,28px)}.cs h3{font-size:clamp(24px,2.4vw,38px)}.picks{margin-top:clamp(8px,1.1vh,12px)}.picks button{min-height:38px;padding:0 14px;font-size:15px}.cs .sum{margin-top:clamp(6px,1vh,10px);font-size:clamp(15px,1.15vw,17.5px);line-height:1.32}.cs h4{padding-top:clamp(6px,1vh,10px);font-size:14.5px}.chips{gap:6px;margin-top:6px}.chips button{min-height:36px;padding:0 14px;font-size:15px}.cs .kd{margin-top:clamp(8px,1.1vh,12px);padding:10px 14px;font-size:clamp(14.5px,1.1vw,16.5px);min-height:calc(2.5em + 20px)}.cs .row{padding-top:clamp(12px,1.6vh,18px)}.cs .btn{min-height:46px}}
