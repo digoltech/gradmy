@@ -250,3 +250,9 @@ body>:where(#fwrap)>footer#foot{position:sticky;top:0}
 @media(min-width:901px) and (min-height:561px){#ask .wrap{align-items:start}#ask .wrap>div:first-child{position:sticky;top:14vh;align-self:start;padding-right:0}#faq{margin-bottom:30vh}#faq summary{min-height:74px}#ask .wrap.even{column-gap:clamp(150px,17vw,260px)}}
 .flat #fwrap>footer#foot{position:relative!important}.flat #fwrap,.flat #loop{height:auto!important}
 @media(max-width:900px){#jr{font-size:12px}#jr li{padding-right:3px}#jr li:before,#jr li:after{right:3px}}
+:root{scrollbar-color:#1d4ed8 #eef0f4;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#eef0f4}
+::-webkit-scrollbar-thumb{background:#1d4ed8;border-radius:999px;border:2px solid #eef0f4}
+::-webkit-scrollbar-thumb:hover{background:#1e3a8a}
+#cards::-webkit-scrollbar{display:none}

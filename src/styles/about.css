@@ -80,3 +80,8 @@ header{position:fixed;z-index:8;top:0;left:0;right:0;display:flex;align-items:ce
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 #say{position:fixed;left:0;top:0;z-index:3;max-width:min(230px,62vw);padding:9px 13px;background:#fff;color:#0e1626;border:2px solid #1d4ed8;border-radius:16px;font-size:14px;font-weight:600;line-height:1.35;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s;box-shadow:0 8px 24px rgba(10,20,45,.25)}
+:root{scrollbar-color:#1d4ed8 #eef0f4;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#eef0f4}
+::-webkit-scrollbar-thumb{background:#1d4ed8;border-radius:999px;border:2px solid #eef0f4}
+::-webkit-scrollbar-thumb:hover{background:#1e3a8a}

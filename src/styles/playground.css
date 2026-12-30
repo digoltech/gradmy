@@ -51,3 +51,8 @@ main{position:relative;z-index:3;min-height:100vh;min-height:100dvh;pointer-even
 @media(max-height:620px) and (min-aspect-ratio:115/100){.panel{padding:78px 0 16px}#start h1{font-size:clamp(30px,4.8vw,56px)}.lede{font-size:16px;margin-top:10px}#go{margin-top:14px}#work h2{font-size:clamp(24px,3vw,36px)}#tp{font-size:15.5px;margin-top:8px}#ed{margin-top:12px}#code{font-size:16px;--l:23px;line-height:23px;padding:8px 0 10px}#picks button{min-height:38px;font-size:14.5px;padding:0 12px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:700px){#say:empty{min-height:0;margin:0}}
+:root{scrollbar-color:#1d4ed8 #eef0f4;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#eef0f4}
+::-webkit-scrollbar-thumb{background:#1d4ed8;border-radius:999px;border:2px solid #eef0f4}
+::-webkit-scrollbar-thumb:hover{background:#1e3a8a}
