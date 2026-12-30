@@ -263,10 +263,11 @@ for(const{mat,list:l}of buckets.values()){const geo=mergeGeometries(l,false);l.f
 bar(82);
 
 /* ---------- camera path: [scroll position, eye, look-at] ---------- */
-const OFF=2.4;
-/* after the doors: square in front of Vision, then square in front of Mission, then on inside */
+const OFF=3.6;
+/* after the doors: left to the Gradmy logo wall & reception desk, then Vision, then Mission, then on inside */
+const at_desk=[[-0.9,1.68,-0.65],[-5.7,1.60,-3.25]];
 const at_v=[[-2.55,1.65,-2.75],[-2.55,1.62,-6]],at_m=[[2.55,1.65,-2.75],[2.55,1.62,-6]];
-const HELLO=[[-2.4,...at_v],[-1.75,...at_v],[-1.1,...at_m],[-.6,...at_m]];
+const HELLO=[[-3.6,...at_desk],[-2.75,...at_desk],[-2.1,...at_v],[-1.5,...at_v],[-1.0,...at_m],[-.55,...at_m]];
 const K=[
  [0,[0,1.65,-2.6],[0,1.5,-10]],[.5,[0,1.65,-3.4],[-1.2,1.5,-10]],
  [1.3,[.2,2.35,-8],[-2.2,.9,-15]],
@@ -288,7 +289,7 @@ lid.updateMatrixWorld(true);const sc=scr.getWorldPosition(V()),nrm=V(0,0,1).appl
 for(const k of K)if(k[0]===9.8||k[0]===13.2){k[1]=sc.clone().addScaledVector(nrm,.6).toArray();k[2]=sc.toArray()}
 const PATH=[...HELLO,...K].map(([t,p,l])=>({t,p:V(...p),l:V(...l)}));
 const pathAt=(t,p,l)=>{let i=0;while(i<PATH.length-2&&PATH[i+1].t<t)i++;const a=PATH[i],b=PATH[i+1];let u=Math.min(1,Math.max(0,(t-a.t)/(b.t-a.t)));u=u*u*(3-2*u);p.lerpVectors(a.p,b.p,u);l.lerpVectors(a.l,b.l,u)};
-const CH=[['Entrance',-OFF],['Classroom',2.1],['Mentorship',5],['Digol office',7.9],['Digol Technologies',10.3],['Connection',15.2],['Start here',17.8]];
+const CH=[['Reception',-OFF],['Vision',-2.1],['Classroom',2.1],['Mentorship',5],['Digol office',7.9],['Digol Technologies',10.3],['Connection',15.2],['Start here',17.8]];
 
 /* ---------- hotspots ---------- */
 const HS=[['pc',[-2.8,1.3,-10.2],1,3.2,[-.6,1.75,-9.6],[-2.7,1,-10.2],'Computer'],
@@ -345,11 +346,11 @@ gg.traverse(o=>{if(o.isMesh){o.castShadow=false;o.frustumCulled=false}});
 const blob=new T.Mesh(new T.CircleGeometry(.34,32).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:'#000',transparent:true,opacity:.22,depthWrite:false}));S.add(blob);
 const bubble=$('say');
 /* his way through the building, always a few steps ahead: [scroll position, x, z]. Every leg was routed round the furniture, walls and people. */
-const WAY=[[-2.4,-1.125,-5.525],[-1.75,-1.125,-5.525],[-1.1,1.125,-5.525],[-0.6,1.125,-5.525],[-0.457,0.875,-5.775],[0.0,0.75,-6.9],[0.5,0.1,-8.8],[1.2,-0.7,-12.2],[1.6,-0.8,-14.35],[2.1,-3.9,-14.35],[2.8,-4.1,-14.6],[3.4,-4.1,-17.6],[3.65,-4.0,-20.2],[3.85,-0.6,-22.6],[4.6,0.65,-29.2],[5.4,-0.75,-31.6],[6.1,2.0,-30.8],[6.267,1.425,-32.475],[6.6,1.45,-36.0],[6.799,0.975,-39.475],[7.0,0.7,-43.0],[7.7,-0.5,-47.6],[8.102,-1.675,-48.525],[8.15,-1.65,-48.7],[8.311,-1.675,-50.075],[8.356,-1.375,-50.325],[8.4,-1.0,-50.3],[9.6,-0.95,-50.7],[12.9,-0.95,-50.7],[13.21,0.0,-61.8],[15.4,0.025,-62.125],[15.484,1.625,-62.225],[15.604,3.825,-62.875],[15.626,4.075,-63.225],[15.661,4.225,-63.875],[15.68,4.125,-64.225],[15.829,1.825,-65.925],[15.9,0.6,-66.5],[16.5,0.35,-72.5],[17.2,0.0,-75.2],[17.8,0.0,-75.5]];
-const WAY_TALL=[[-2.4,-1.95,-5.3],[-1.75,-1.95,-5.3],[-1.1,3.15,-5.3],[-0.6,3.15,-5.3],[-0.276,1.125,-5.275],[-0.213,0.875,-5.575],[0.0,0.75,-6.9],[0.5,0.1,-8.8],[1.2,-0.7,-12.2],[1.6,-0.8,-14.35],[1.785,-1.125,-12.525],[1.908,-2.075,-11.725],[2.1,-4.0,-11.8],[2.8,-4.0,-12.1],[3.4,-4.0,-16.8],[3.65,-4.0,-20.2],[3.85,-0.6,-22.6],[4.6,0.0,-30.0],[5.4,-1.3,-31.2],[6.1,1.5,-32.3],[6.6,1.45,-36.0],[6.799,0.975,-39.475],[7.0,0.7,-43.0],[7.7,-0.6,-48.2],[7.999,-1.475,-48.325],[8.107,-1.675,-48.575],[8.15,-1.65,-48.7],[8.289,-1.675,-50.075],[8.4,-0.8,-50.9],[9.6,-0.8,-50.9],[12.9,-0.8,-50.7],[13.21,0.0,-61.8],[15.4,0.025,-62.125],[15.484,1.625,-62.225],[15.604,3.825,-62.875],[15.626,4.075,-63.225],[15.661,4.225,-63.875],[15.68,4.125,-64.225],[15.829,1.825,-65.925],[15.9,0.6,-66.5],[16.5,0.35,-72.5],[17.2,0.0,-75.2],[17.8,0.0,-75.5]];
+const WAY=[[-3.6,-4.45,-4.35],[-2.75,-4.45,-4.35],[-2.1,-1.125,-5.525],[-1.5,-1.125,-5.525],[-1.0,1.125,-5.525],[-0.55,1.125,-5.525],[-0.457,0.875,-5.775],[0.0,0.75,-6.9],[0.5,0.1,-8.8],[1.2,-0.7,-12.2],[1.6,-0.8,-14.35],[2.1,-3.9,-14.35],[2.8,-4.1,-14.6],[3.4,-4.1,-17.6],[3.65,-4.0,-20.2],[3.85,-0.6,-22.6],[4.6,0.65,-29.2],[5.4,-0.75,-31.6],[6.1,2.0,-30.8],[6.267,1.425,-32.475],[6.6,1.45,-36.0],[6.799,0.975,-39.475],[7.0,0.7,-43.0],[7.7,-0.5,-47.6],[8.102,-1.675,-48.525],[8.15,-1.65,-48.7],[8.311,-1.675,-50.075],[8.356,-1.375,-50.325],[8.4,-1.0,-50.3],[9.6,-0.95,-50.7],[12.9,-0.95,-50.7],[13.21,0.0,-61.8],[15.4,0.025,-62.125],[15.484,1.625,-62.225],[15.604,3.825,-62.875],[15.626,4.075,-63.225],[15.661,4.225,-63.875],[15.68,4.125,-64.225],[15.829,1.825,-65.925],[15.9,0.6,-66.5],[16.5,0.35,-72.5],[17.2,0.0,-75.2],[17.8,0.0,-75.5]];
+const WAY_TALL=[[-3.6,-4.6,-4.3],[-2.75,-4.6,-4.3],[-2.1,-1.95,-5.3],[-1.5,-1.95,-5.3],[-1.0,3.15,-5.3],[-0.55,3.15,-5.3],[-0.276,1.125,-5.275],[-0.213,0.875,-5.575],[0.0,0.75,-6.9],[0.5,0.1,-8.8],[1.2,-0.7,-12.2],[1.6,-0.8,-14.35],[1.785,-1.125,-12.525],[1.908,-2.075,-11.725],[2.1,-4.0,-11.8],[2.8,-4.0,-12.1],[3.4,-4.0,-16.8],[3.65,-4.0,-20.2],[3.85,-0.6,-22.6],[4.6,0.0,-30.0],[5.4,-1.3,-31.2],[6.1,1.5,-32.3],[6.6,1.45,-36.0],[6.799,0.975,-39.475],[7.0,0.7,-43.0],[7.7,-0.6,-48.2],[7.999,-1.475,-48.325],[8.107,-1.675,-48.575],[8.15,-1.65,-48.7],[8.289,-1.675,-50.075],[8.4,-0.8,-50.9],[9.6,-0.8,-50.9],[12.9,-0.8,-50.7],[13.21,0.0,-61.8],[15.4,0.025,-62.125],[15.484,1.625,-62.225],[15.604,3.825,-62.875],[15.626,4.075,-63.225],[15.661,4.225,-63.875],[15.68,4.125,-64.225],[15.829,1.825,-65.925],[15.9,0.6,-66.5],[16.5,0.35,-72.5],[17.2,0.0,-75.2],[17.8,0.0,-75.5]];
 /* [from, what he says, pose while he stands] */
 const SAY=[[-9,"Hi, I'm Gravo! Tap Enter and I'll show you around.",'hi'],
- [-2.4,"First up, our vision.",'show'],[-1.45,"And this is our mission.",'show'],
+ [-3.6,"Welcome to Gradmy! Let's start the tour.",'hi'],[-2.4,"Next up, our vision.",'show'],[-1.25,"And this is our mission.",'show'],
  [-.35,"Follow me, let's go inside!",'hi'],[1,"This is our classroom.",'show'],[2.3,"Classes here are hands-on.",'point'],
  [3.6,"Come, meet the mentors.",'hi'],[4.6,"Stuck? A mentor sits with you.",'show'],[5.8,"Teams build real projects together.",'point'],
  [6.7,"This way to the Digol office.",'hi'],[8.3,"Let's open the laptop.",'show'],
@@ -415,7 +416,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.max(0,Math.min(.0
  for(const h of HS){const show=entered&&!focus&&t>h.a&&t<h.b;tmp.copy(h.p).project(cam);const x=(tmp.x+1)/2*W,y=(1-tmp.y)/2*innerHeight;const vis=show&&tmp.z<1&&x>24&&x<W-30&&y>70&&y<innerHeight-30&&!(W<700&&y>innerHeight*.55);h.el.style.display=vis?'grid':'none';if(vis)h.el.style.transform=`translate(${x}px,${y}px)`}
  const ci=CH.reduce((b,c,i)=>Math.abs(c[1]-t)<Math.abs(CH[b][1]-t)?i:b,0);if(ci!==cur){$('prog').children[cur].removeAttribute('aria-current');cur=ci}$('prog').children[cur].setAttribute('aria-current','true');
  const inMac=t>9.5&&t<13.3;$('prog').style.opacity=inMac?.0:1;$('prog').style.pointerEvents=inMac?'none':'';
- $('hint').textContent=t<-1.5?'Scroll to see our mission':t<0?'Scroll to go inside':'Scroll to continue';$('hint').style.opacity=entered&&!focus&&(t<-.6||(t>10&&t<10.6))?1:0;
+ $('hint').textContent=t<-2.4?'Scroll to see our vision':t<-1.25?'Scroll to see our mission':t<0?'Scroll to go inside':'Scroll to continue';$('hint').style.opacity=entered&&!focus&&(t<-.6||(t>10&&t<10.6))?1:0;
  guide(dt);
  placeMac();
  if(!(t>9.98&&t<12.9&&entered))R.render(S,cam)}
