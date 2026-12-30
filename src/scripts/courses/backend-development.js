@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { attachStopSnap } from '../scroll-snap.js';
 let R;const cv=document.getElementById('c');
 try{R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:false,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('flat')}
 if(R){
@@ -156,7 +157,7 @@ const turnTo=(q,o)=>{if(area_(q)<0)q=[q[6],q[7],q[4],q[5],q[2],q[3],q[0],q[1]];c
 const flowTo=(G,t,rate,dt)=>{if(!G.q||!rate||calm){G.q=t.q.slice();if(area_(G.q)<0)G.q=turnTo(G.q,G.q);G.r=t.r;return}const q=turnTo(t.q,G.q),a=mid(G),b=mid({q,r:t.r}),dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,far=cl(l/60);for(let i=0;i<8;i+=2){const ex=G.q[i]-a.x,ey=G.q[i+1]-a.y,lead=(ex*dx+ey*dy)/l/(Math.hypot(ex,ey)||1),e=1-Math.exp(-dt*rate*(1+.4*lead*far));G.q[i]+=(q[i]-G.q[i])*e;G.q[i+1]+=(q[i+1]-G.q[i+1])*e}G.r+=(t.r-G.r)*(1-Math.exp(-dt*rate))};
 
 const light=e=>{if(e===litEl)return;litEl?.classList.remove('lit');litEl=e;e?.classList.add('lit')};
-const glide=(to,ms)=>{if(calm)return scrollTo(0,to);run={from:scrollY,to,t:0,ms}};for(const n of['wheel','touchstart','keydown'])addEventListener(n,()=>run=null,{passive:true});
+const glide=(to,ms)=>{if(calm)return scrollTo(0,to);run={from:scrollY,to,t:0,ms}};const snap=attachStopSnap({getStops:()=>tops.length?[0,...chips.map((_,i)=>stepAt(i)),keyAt(0),to(3,0)]:[],getFreeRanges:()=>tops.length?[[0,stepAt(0)],[to(3,0),document.documentElement.scrollHeight]]:[],isBlocked:()=>document.documentElement.classList.contains('flat')||!!document.querySelector('dialog[open]'),goTo:glide,cancel:()=>{run=null},calm});for(const n of['wheel','touchstart','keydown'])addEventListener(n,()=>{if((n==='wheel'||n==='keydown')&&snap.owns())return;run=null},{passive:true});
 const to=(i,u)=>tops[i][0]+tops[i][1]*u,SPAN=.86,stepAt=i=>to(1,SPAN*STEP_MID[i]/6),K0=.04,K1=.73,keyAt=i=>to(2,K0+(K1-K0)*(i+.5)/KEYS.length);
 chips.forEach((b,i)=>b.addEventListener('click',()=>glide(stepAt(i),1100)));
 document.querySelector('header a[href="#build"]').addEventListener('click',e=>{e.preventDefault();glide(stepAt(0),1600)});document.querySelector('header a[href="#keys"]').addEventListener('click',e=>{e.preventDefault();glide(keyAt(0),1800)});
@@ -169,7 +170,7 @@ cv.addEventListener('click',e=>{if(moved)return;const o=pick(e.clientX,e.clientY
 
 function frame(now){requestAnimationFrame(frame);const ms=now-t0,dt=cl(ms/1000,0,.05);t0=now;
  if(ms<90){slow=Math.max(0,slow+(ms>25?1:-1));if(slow>50&&q>.8){q=.72;slow=0;size()}}
- if(run){run.t+=ms/run.ms;const e=cl(run.t),k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;scrollTo(0,mix(run.from,run.to,k));if(e>=1)run=null}
+ if(run){run.t+=ms/run.ms;const e=cl(run.t),k=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;scrollTo(0,mix(run.from,run.to,k));if(e>=1)run=null}
  if(!calm){time+=dt;if(Math.abs(goal-p)>1.3)p=goal-Math.sign(goal-p)*.2;p+=(goal-p)*(1-Math.exp(-dt*6));const mx=px===null||!mouse?0:px/W-.5,my=px===null||!mouse?0:py/H-.5;sx+=(mx-sx)*dt*3;sy+=(my-sy)*dt*3}
  const es=(a,b)=>calm?(p>(a+b)/2?1:0):rp(p,a,b),b=cl((p-1)/SPAN)*6,bs=(a,c)=>calm?(b>(a+c)/2?1:0):rp(b,a,c),siteOn=p<2,keysOn=p>1.84&&p<3.02;
  const grow=p<1.4?es(.36,.69):p<2.4?1-es(1.885,1.985):es(2.785,2.95),isIn=grow>.995;

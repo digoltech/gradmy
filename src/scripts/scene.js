@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { attachStopSnap } from './scroll-snap.js';
 let R;const cv=document.getElementById('c');
 const mascotMeshPromise=fetch('/assets/mascot-mesh.json').then(r=>r.json());
 try{R=new T.WebGLRenderer({canvas:cv,antialias:false,alpha:true,powerPreference:'high-performance'})}catch(e){document.documentElement.classList.add('flat');window.__load(1)}
@@ -513,7 +514,7 @@ let tipS='';const tip=t=>{tipS=t;$('tip').textContent=tr(t)};{let id=null,x=0;co
  el.addEventListener('pointermove',e=>{if(e.pointerType==='touch'){px=e.clientX;py=e.clientY;last_=time}if(e.pointerId!==id)return;da=cl(da+(e.clientX-x)/W*(small?2.4:3.2),-1.1,1.1);x=e.clientX});
  const up=e=>{touch=false;if(e.pointerId!==id)return;id=null;held=false;el.classList.remove('held');Math.abs(a)>.28?glide(to(0,.27),2400):Math.abs(a)>.04&&tip('Keep turning to see how these steps really connect.')};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}
 /* moving the page for the reader */
-const glide=(to,ms)=>{if(calm)return scrollTo(0,to);run={from:scrollY,to,t:0,ms}};for(const n of['wheel','touchstart','keydown'])addEventListener(n,()=>run=null,{passive:true});
+const glide=(to,ms)=>{if(calm)return scrollTo(0,to);run={from:scrollY,to,t:0,ms}};const snap=attachStopSnap({getStops:()=>KY.length?[Math.round(KY[1][0]),$('seniors').offsetTop,$('courses').offsetTop,$('day').offsetTop,$('ask').offsetTop,$('book').offsetTop,$('fwrap').offsetTop]:[],getFreeRanges:()=>KY.length?[[0,Math.round(KY[1][0])],[$('day').offsetTop,$('ask').offsetTop],[$('ask').offsetTop,$('book').offsetTop],[$('book').offsetTop,$('fwrap').offsetTop],[$('fwrap').offsetTop,document.documentElement.scrollHeight]]:[],isBlocked:()=>document.documentElement.classList.contains('load')||intro.st<3||!!document.querySelector('dialog[open]'),goTo:glide,cancel:()=>{run=null},calm});for(const n of['wheel','touchstart','keydown'])addEventListener(n,()=>{if((n==='wheel'||n==='keydown')&&snap.owns())return;run=null},{passive:true});
 const to=(i,u)=>tops[i][0]+tops[i][1]*(i?u:u<.29?u/1.45:.2+(u-.29)/.8875);
 $('turn').addEventListener('click',()=>turned?glide(to(0,.795),15000):glide(to(0,.27),2600));
 document.querySelector('header nav a[href="#about"]')?.addEventListener('click',e=>{e.preventDefault();glide(to(0,.42),1800)});
@@ -624,7 +625,7 @@ addEventListener('footpoke',()=>{if(!stuC.trick)stuC.play(TR[trN++%3]);stuC.glad
 let ovOn=false;const over_=on=>{if(!on){if(ovOn){ox_.clearRect(0,0,ov.width,ov.height);ovOn=false}return}if(ov.width!==cv.width||ov.height!==cv.height){ov.width=cv.width;ov.height=cv.height}R.clear();R.render(cp,ocam);const k=cv.width/W,x=Math.max(0,(trip.x-trip.h*.8)*k|0),y=Math.max(0,(trip.y-trip.h*1.35)*k|0),w=Math.min(cv.width-x,trip.h*1.6*k+2|0),hh=Math.min(cv.height-y,trip.h*1.55*k+2|0);ox_.clearRect(0,0,ov.width,ov.height);if(w>0&&hh>0)ox_.drawImage(cv,x,y,w,hh,x,y,w,hh);ovOn=true};
 function frame(now){requestAnimationFrame(frame);setOff();const half_=window.__foot?.half();if(half_&&!run&&(skip_=!skip_))return;const ms=now-t0,dt=cl(ms/1000,0,.05);t0=now;if(!run&&window.__foot?.full()){head.style.opacity=0;head.style.visibility='hidden';const f=window.__foot.spot();if(f&&intro.st===3){if(!calm)time+=dt;seen_.length=0;stageOff();ivOff();pod.visible=false;pad.visible=false;footTrip(f,dt);sStep(stuC,dt);paperC.step(dt);R.setRenderTarget(RF);R.clear();R.render(Ls,lc);R.setRenderTarget(null);over_(true)}else over_(false);return} /* the footer covers the stage, so the stage can rest */
  if(ms<90&&!half_){slow=Math.max(0,slow+(ms>22?1:-1));if(slow>30&&q>.8){q=.75;slow=0;size()}}
- if(run){run.t+=ms/run.ms;const e=cl(run.t),k=e<.5?2*e*e:1-Math.pow(-2*e+2,2)/2;scrollTo(0,mix(run.from,run.to,k));if(e>=1)run=null}
+ if(run){run.t+=ms/run.ms;const e=cl(run.t),k=e<.5?4*e*e*e:1-Math.pow(-2*e+2,3)/2;scrollTo(0,mix(run.from,run.to,k));if(e>=1)run=null}
  if(!calm){time+=dt;if(Math.abs(goal-p)>1.6)p=goal-Math.sign(goal-p)*.25;p+=(goal-p)*(1-Math.exp(-dt*6))}
  for(const[a,b]of SKIP)if(p>a+.001&&p<b-.001)p=goal>=b-.001?b:a;if(intro.st<3)p=.415;seen_.length=0;
  const ez=(a,b)=>{const t=cl((p-a)/(b-a));return calm?(t>.5?1:0):t},es=(a,b)=>{const t=ez(a,b);return t*t*(3-2*t)};
