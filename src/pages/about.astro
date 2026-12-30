@@ -48,7 +48,6 @@ import '../styles/about.css';
         <svg viewBox="0 0 1000 285.9"><use href="#gm"></use></svg>
       </button>
       <button class="pill" id="skip">Skip tour</button>
-      <button class="pill" id="snd" aria-pressed="false">Sound off</button>
     </header>
     <div id="intro">
       <h1>STEP INSIDE GRADMY</h1>
@@ -163,14 +162,8 @@ import '../styles/about.css';
        for(const[t,u]of[['Website','https://gradmy.academy/'],['Instagram','https://www.instagram.com/gradmy_/'],['Facebook','https://www.facebook.com/profile.php?id=61569656754781'],['LinkedIn','https://www.linkedin.com/company/gradmy-academy']]){const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';a.style.cssText='margin-right:18px;color:#1d4ed8';art.append(a)}}
       const plain=on=>{$('plain').classList.toggle('on',on);dispatchEvent(new Event('plain'));(on?$('back'):$('skip')).focus()};
       $('skip').onclick=()=>plain(true);$('back').onclick=()=>plain(false);
-      window.noTour=()=>{$('load').classList.add('bye');$('back').hidden=true;$('skip').hidden=true;$('snd').hidden=true;$('intro').hidden=true;plain(true)};
+      window.noTour=()=>{$('load').classList.add('bye');$('back').hidden=true;$('skip').hidden=true;$('intro').hidden=true;plain(true)};
       setTimeout(()=>{if(!window.built)window.noTour()},60000);
-      /* quiet room tone, off until asked for */
-      {let ac,g;$('snd').onclick=async()=>{const on=$('snd').getAttribute('aria-pressed')!=='true';try{if(!ac){ac=new AudioContext();g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
-       const n=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=n.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=(v+(Math.random()*2-1)*.02)/1.02;d[i]=v*2.4}
-       const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;s.connect(f).connect(g);s.start();
-       for(const hz of[110,164.8,220]){const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=hz;og.gain.value=.028;o.connect(og).connect(g);o.start()}}
-       await ac.resume();g.gain.setTargetAtTime(on?.55:0,ac.currentTime,.4);$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'Sound on':'Sound off'}catch(e){}}}
     </script>
     <div id="say" aria-live="polite"></div>
     <script is:inline src="/scripts/about/people.js"></script>
