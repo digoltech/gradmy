@@ -1,16 +1,23 @@
 ---
 import '../styles/global.css';
+import SeoHead from '../components/SeoHead.astro';
 
 interface Props {
   title?: string;
   description?: string;
+  path?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown>;
   htmlClass?: string;
   preloadMascot?: boolean;
 }
 
 const {
-  title = 'Gradmy | Practical skills for your career',
-  description = 'Practical skills academy in Anand for digital marketing, software development, and AI.',
+  title = 'Gradmy | Practical Career Skills Academy in Anand',
+  description = 'Build job-ready skills in digital marketing, web development, Python, and AI at Gradmy, Anand. Live projects, 1:1 mentorship, and a free demo class.',
+  path = Astro.url.pathname,
+  noindex = false,
+  schema,
   htmlClass,
   preloadMascot = false,
 } = Astro.props;
@@ -21,10 +28,7 @@ const {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light only" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <SeoHead title={title} description={description} path={path} noindex={noindex} schema={schema} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

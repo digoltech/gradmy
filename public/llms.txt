@@ -1,0 +1,31 @@
+# Gradmy
+
+> Practical skills academy in Anand, Gujarat, India (an initiative of Digol Technologies) offering hands-on courses in digital marketing, software development, and AI, with live projects, 1:1 mentorship, and a free demo class.
+
+## Contact & Location
+
+- Website: https://gradmy.academy/
+- Parent Company: Digol Technologies (GST: 24AYXPV8434E1ZQ)
+- Address: Central Hub, 100 Feet Road, Indira Gandhi Marg, Anand, Gujarat 388001, India
+- Phone: +91 98796 62889
+- Email: gradmy1@gmail.com
+- Instagram: https://www.instagram.com/gradmy_/
+- Facebook: https://www.facebook.com/profile.php?id=61569656754781
+- LinkedIn: https://www.linkedin.com/company/gradmy-academy
+
+## Core Pages
+
+- [Home](https://gradmy.academy/): Overview of Gradmy's practical training approach, student testimonials, courses, interview comparison, FAQs, and free demo class booking.
+- [About Gradmy](https://gradmy.academy/about): Interactive 3D tour of the Gradmy academy and Digol Technologies, including vision, mission, classroom, and mentorship approach.
+- [Coding Playground](https://gradmy.academy/playground): Free interactive beginner playground for editing HTML, CSS, JavaScript, and React in the browser.
+
+## Courses
+
+- [Social Media Marketing](https://gradmy.academy/courses/social-media-marketing): 3 months (12 weeks) — strategy, Canva design, reels, copywriting, community growth, and analytics.
+- [Performance Marketing](https://gradmy.academy/courses/performance-marketing): 3 months (12 weeks) — Meta Ads, Google Ads, retargeting, budgets, conversion tracking, and reporting.
+- [Advanced Digital Marketing](https://gradmy.academy/courses/advanced-digital-marketing): 6 months (24 weeks) — SEO, content marketing, social media, Google & Meta Ads, email, and analytics.
+- [Frontend Development](https://gradmy.academy/courses/frontend-development): 13 weeks — HTML, CSS, Tailwind, JavaScript, React, Next.js, AI features, and deployed capstone.
+- [Backend Development](https://gradmy.academy/courses/backend-development): 14 weeks — Node.js, Express, PostgreSQL, MongoDB, Redis, microservices, GraphQL, Docker, and FastAPI basics.
+- [Full Stack Development](https://gradmy.academy/courses/full-stack-development): 26 weeks — full-stack web apps using React, Next.js, Node.js, Express, SQL, MongoDB, GraphQL, Python, and AI features.
+- [Python Development](https://gradmy.academy/courses/python-development): 1 month (4 weeks) — Python fundamentals, OOP, file automation, Telegram bots, Flask web apps, REST APIs, and web scraping.
+- [AI Prompt Engineering and AI Skill Development](https://gradmy.academy/courses/ai-prompt-engineering): 1 month (4 weeks) — structured prompting, answer testing, AI workflows, research, and responsible AI use.

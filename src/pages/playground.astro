@@ -1,5 +1,33 @@
 ---
 import '../styles/playground.css';
+import SeoHead from '../components/SeoHead.astro';
+import { ORG_ID, SITE_URL, buildGraph } from '../data/seo';
+
+const pageTitle = 'Interactive Coding Playground for Beginners | Gradmy';
+const pageDesc =
+  'Try real HTML, CSS, JavaScript, and React in Gradmy’s interactive coding playground. Edit a live shop webpage step by step with zero setup needed.';
+const schema = buildGraph({
+  path: '/playground',
+  title: pageTitle,
+  description: pageDesc,
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'Coding Playground', path: '/playground' },
+  ],
+  extraNodes: [
+    {
+      '@type': 'WebApplication',
+      '@id': `${SITE_URL}/playground#app`,
+      name: 'Gradmy Coding Playground',
+      url: `${SITE_URL}/playground`,
+      description: pageDesc,
+      applicationCategory: 'EducationalApplication',
+      operatingSystem: 'All',
+      isAccessibleForFree: true,
+      provider: { '@id': ORG_ID },
+    },
+  ],
+});
 ---
 
 <!DOCTYPE html>
@@ -7,9 +35,7 @@ import '../styles/playground.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light only" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>Coding Playground | Gradmy</title>
+    <SeoHead title={pageTitle} description={pageDesc} path="/playground" schema={schema} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -31,7 +57,7 @@ import '../styles/playground.css';
 <div id="quiz" hidden></div>
 <div id="foot"><p id="say" role="status"></p>
 <div class="row"><button class="btn" type="button" id="next">Next step</button><button class="plain" type="button" id="show">Show me</button><button class="plain" type="button" id="back">Back</button></div></div></section>
-<section id="end" class="panel" hidden><h2 id="et" tabindex="-1"></h2><p class="lede">You used HTML, CSS, JavaScript and React. In the Frontend course you spend 14 weeks building real projects like this, with a mentor beside you.</p>
+<section id="end" class="panel" hidden><h2 id="et" tabindex="-1"></h2><p class="lede">You used HTML, CSS, JavaScript and React. In the Frontend course you spend 13 weeks building real projects like this, with a mentor beside you.</p>
 <div class="row"><button class="btn" type="button" id="save">Save my picture</button><a class="btn line" href="/courses/frontend-development#book">Book a free demo</a></div><p id="sv" role="status"></p><div class="row small"><button class="plain" type="button" id="more">Keep changing my website</button><button class="plain" type="button" id="again">Start again</button></div></section>
 <figure id="pic" hidden><img id="img" alt=""></figure>
 </main><div id="ball" aria-hidden="true"></div><div id="lens" aria-hidden="true"></div>

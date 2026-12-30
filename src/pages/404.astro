@@ -1,0 +1,142 @@
+---
+import SeoHead from '../components/SeoHead.astro';
+import { COURSE_LINKS } from '../data/seo';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <SeoHead
+      title="Page Not Found | Gradmy"
+      description="This page could not be found. Browse Gradmy’s practical courses in Anand, explore our coding playground, or return to the home page."
+      path="/404"
+      noindex={true}
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Host+Grotesk:wght@400;500;600&display=swap"
+    />
+    <style>
+      :root {
+        color-scheme: light only;
+        --blue: #1d4ed8;
+        --green: #10b981;
+        --ink: #0b0b0e;
+        --bg: #eef0f4;
+        scrollbar-color: #1d4ed8 #eef0f4;
+        scrollbar-width: thin;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        padding: 32px 20px;
+        background: var(--bg);
+        color: var(--ink);
+        font: 400 17px/1.5 "Host Grotesk", Arial, sans-serif;
+      }
+      main {
+        width: min(680px, 100%);
+        background: #fff;
+        border-radius: 28px;
+        padding: clamp(28px, 5vw, 52px);
+        box-shadow: 0 24px 60px -30px #1a255040;
+      }
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 24px;
+      }
+      .logo img {
+        width: 128px;
+        height: auto;
+      }
+      .code {
+        margin: 0 0 8px;
+        font: 700 15px/1 "Host Grotesk", Arial, sans-serif;
+        letter-spacing: .08em;
+        color: var(--blue);
+      }
+      h1 {
+        margin: 0;
+        font: 700 clamp(32px, 5vw, 52px)/1.02 Archivo, Arial, sans-serif;
+        font-stretch: 112%;
+        letter-spacing: -.04em;
+      }
+      p {
+        margin: 14px 0 0;
+        color: #3b4358;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 24px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 22px;
+        border-radius: 24px;
+        text-decoration: none;
+        font-weight: 600;
+        background: var(--green);
+        color: #fff;
+      }
+      .btn:hover { background: #047857; }
+      .btn.alt {
+        background: var(--ink);
+        color: #fff;
+      }
+      .btn.alt:hover { background: #2b2b33; }
+      h2 {
+        margin: 32px 0 12px;
+        font: 700 18px/1.2 Archivo, Arial, sans-serif;
+        letter-spacing: -.02em;
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 8px 18px;
+      }
+      ul a {
+        color: var(--blue);
+        text-decoration: none;
+        font-weight: 500;
+      }
+      ul a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="logo" href="/" aria-label="Gradmy, home">
+        <img src="/gradmy-logo.jpg" alt="Gradmy" width="1467" height="768" />
+      </a>
+      <p class="code">ERROR 404</p>
+      <h1>Page not found</h1>
+      <p>The page you are looking for may have moved or does not exist. Head back home or jump straight to one of our courses in Anand.</p>
+      <div class="row">
+        <a class="btn" href="/">Go to home</a>
+        <a class="btn alt" href="/about">About Gradmy</a>
+        <a class="btn alt" href="/playground">Coding playground</a>
+      </div>
+      <h2>Our courses</h2>
+      <ul>
+        {COURSE_LINKS.map((course) => (
+          <li><a href={course.path}>{course.name}</a></li>
+        ))}
+      </ul>
+    </main>
+  </body>
+</html>

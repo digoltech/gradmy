@@ -3,9 +3,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import HomeLoader from '../components/HomeLoader.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { COURSE_LINKS, buildGraph } from '../data/seo';
+
+const pageTitle = 'Gradmy | Practical Career Skills Academy in Anand';
+const pageDesc =
+  'Build job-ready skills in digital marketing, web development, Python, and AI at Gradmy, Anand. Live projects, 1:1 mentorship, and a free demo class.';
+const schema = buildGraph({
+  path: '/',
+  title: pageTitle,
+  description: pageDesc,
+  faqs: [
+    {
+      q: 'I already have a degree. Why should I take a course?',
+      a: 'Your degree shows what you have studied. Employers also want to see what you can do. Our courses add practical skills, projects and a portfolio to your qualification.',
+    },
+    {
+      q: 'Do I need a computer background?',
+      a: 'That depends on the course. Attend the free demo and tell us about your education. We will suggest a suitable course, and tell you honestly if one does not suit you.',
+    },
+    {
+      q: 'Do you guarantee a career?',
+      a: 'No institute can honestly guarantee employment. We prepare you with practical training, live projects, a portfolio and clear examples to discuss in interviews.',
+    },
+    {
+      q: 'Can my parents attend the demo class?',
+      a: 'Yes, parents are welcome. They can see the class and discuss fees, timings and course details with us.',
+    },
+    {
+      q: 'How long are the courses?',
+      a: 'It depends on the course. Attend the free demo or call us for the current duration, timings and batch dates.',
+    },
+    {
+      q: 'Where is Gradmy located?',
+      a: 'Central Hub, 100 Feet Road, Indira Gandhi Marg, Anand.',
+    },
+  ],
+});
 ---
 
-<BaseLayout title="Gradmy | Practical skills for your career" htmlClass="load" preloadMascot={true}>
+<BaseLayout title={pageTitle} description={pageDesc} path="/" schema={schema} htmlClass="load" preloadMascot={true}>
   <canvas
     id="c"
     aria-label="Gravo, the Gradmy mascot, walks up stairs that go round for ever, marked apply, wait, interview, no call, try again. As you scroll, the Gradmy building rises. He goes in, climbs five floors, practice, mentor, live project, portfolio and career, and on the roof he walks through the G of the Gradmy logo."
@@ -200,6 +236,19 @@ import Footer from '../components/Footer.astro';
     </section>
 
   </main>
+  <noscript>
+    <section style="background:#eef0f4;color:#0b0b0e;padding:40px 24px;font-family:'Host Grotesk',Arial,sans-serif">
+      <h2>Gradmy courses in Anand</h2>
+      <p>Enable JavaScript for the interactive 3D experience, or browse our pages directly:</p>
+      <ul>
+        <li><a href="/about">About Gradmy &amp; Digol Technologies</a></li>
+        <li><a href="/playground">Interactive Coding Playground</a></li>
+        {COURSE_LINKS.map((c) => (
+          <li><a href={c.path}>{c.name} ({c.duration})</a></li>
+        ))}
+      </ul>
+    </section>
+  </noscript>
   <Footer />
   <script is:inline src="/scripts/home-data.js"></script>
   <script src="../scripts/scene.js"></script>

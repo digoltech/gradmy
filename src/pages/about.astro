@@ -1,5 +1,21 @@
 ---
 import '../styles/about.css';
+import SeoHead from '../components/SeoHead.astro';
+import { buildGraph } from '../data/seo';
+
+const pageTitle = 'About Gradmy | Academy Tour, Vision & Digol Technologies';
+const pageDesc =
+  'Explore Gradmy in Anand through our interactive 3D tour. Meet the initiative behind Digol Technologies, our hands-on classrooms, mentors, and vision.';
+const schema = buildGraph({
+  path: '/about',
+  title: pageTitle,
+  description: pageDesc,
+  pageType: 'AboutPage',
+  breadcrumbs: [
+    { name: 'Home', path: '/' },
+    { name: 'About Gradmy', path: '/about' },
+  ],
+});
 ---
 
 <!DOCTYPE html>
@@ -7,13 +23,7 @@ import '../styles/about.css';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="color-scheme" content="light only" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>About Gradmy | A 3D tour of the academy</title>
-    <meta
-      name="description"
-      content="A scroll-driven 3D virtual tour about Gradmy and Digol Technologies. Enter the academy through glass doors, walk through the classroom and mentorship lab, zoom into a laptop in the Digol office, and finish with links to courses and a free demo."
-    />
+    <SeoHead title={pageTitle} description={pageDesc} path="/about" schema={schema} />
     <link rel="preload" as="fetch" href="/assets/mascot-mesh.json" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -44,9 +54,9 @@ import '../styles/about.css';
       <p>Visiting the academy…</p>
     </div>
     <header>
-      <button class="logo" id="home" aria-label="Back to the start of the tour">
+      <a class="logo" id="home" href="/" aria-label="Gradmy, home">
         <svg viewBox="0 0 1000 285.9"><use href="#gm"></use></svg>
-      </button>
+      </a>
       <button class="pill" id="skip">Skip tour</button>
     </header>
     <div id="intro">
@@ -141,7 +151,6 @@ import '../styles/about.css';
     <script is:inline>
       /* works with or without 3D */
       const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
-      $('home').onclick=()=>scrollTo({top:0,behavior:'instant'});
       const HOTS={
        pc:['Practical development','At every computer, students write and run real code: they build a feature, test it, fix what breaks and try again.'],
        board:['Theoretical concepts','The whiteboard is where ideas are explained first: how a program flows, how a system is put together, and why.'],
