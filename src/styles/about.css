@@ -1,4 +1,4 @@
-:root{--navy:#0e1626;--blue:#1d4ed8;--white:#fff;--grey:#eef0f4;--green:#10b981}
+:root{color-scheme:light only;--navy:#0e1626;--blue:#1d4ed8;--white:#fff;--grey:#eef0f4;--green:#10b981}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--navy);color:var(--navy);font:400 16px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:hidden}
 body.locked{overflow:hidden;height:100%}
