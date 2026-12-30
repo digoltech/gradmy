@@ -1,19 +1,182 @@
 ---
+import '../styles/about.css';
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta http-equiv="refresh" content="0;url=/#about" />
-    <link rel="canonical" href="/#about" />
-    <title>About | Gradmy</title>
-    <script is:inline>
-      location.replace('/#about');
-    </script>
+    <title>About Gradmy | A 3D tour of the academy</title>
+    <meta
+      name="description"
+      content="A scroll-driven 3D virtual tour about Gradmy and Digol Technologies. Enter the academy through glass doors, walk through the classroom and mentorship lab, zoom into a laptop in the Digol office, and finish with links to courses and a free demo."
+    />
+    <link rel="preload" as="fetch" href="/assets/mascot-mesh.json" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Host+Grotesk:wght@400..700&display=swap"
+    />
   </head>
-  <body>
-    <p>Redirecting to <a href="/#about">About Gradmy</a>...</p>
+  <body class="locked">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="gm" viewBox="0 0 1000 285.9">
+        <path
+          fill="#1d4ed8"
+          fill-rule="evenodd"
+          d="M113 0L126 0L140 2L154 5L166 10L177 17L188 25L202 38L211 48L191 67L178 54L168 46L155 39L145 35L134 33L121 32L111 32L99 35L89 38L75 45L67 51L60 58L53 65L47 74L42 82L37 96L35 108L35 120L38 136L44 153L54 169L63 180L75 189L88 196L102 200L114 202L127 202L142 200L158 194L173 185L185 174L193 162L194 161L195 203L189 208L178 216L162 225L142 231L122 233L106 233L89 230L77 226L67 222L56 216L46 209L30 194L23 186L16 175L10 164L6 153L3 142L1 128L1 109L2 97L5 85L10 69L14 61L24 46L31 37L44 25L52 19L63 13L74 8L89 4L107 1ZM579 54L612 54L612 225L612 225L579 225L579 206L574 213L568 218L560 223L553 225L540 227L530 227L522 225L512 222L503 216L497 210L489 201L484 190L480 176L479 162L480 146L483 133L490 120L495 113L502 106L512 101L518 98L526 96L534 95L549 96L560 99L569 104L577 111L579 113ZM253 94L285 94L285 94L285 114L285 115L290 109L294 105L298 102L302 99L308 97L313 95L319 94L324 94L324 94L324 127L324 128L309 128L304 129L299 131L296 133L292 136L290 140L288 142L287 145L286 149L286 152L285 158L285 224L285 224L253 224L253 224L253 94ZM434 94L466 94L465 225L433 225L433 208L433 207L427 214L420 219L412 223L402 226L392 227L383 227L374 225L364 221L355 214L346 205L339 194L335 180L332 168L333 152L336 137L341 124L347 115L354 108L360 103L367 100L379 96L394 95L407 97L416 100L424 106L433 115L433 94ZM630 94L662 94L663 112L672 103L681 98L690 96L699 95L713 96L723 99L732 104L739 111L745 119L748 115L754 108L762 102L772 98L783 95L796 95L805 97L814 100L824 106L830 112L836 121L839 130L842 144L842 225L810 225L809 154L808 143L805 135L802 131L797 127L790 124L781 123L772 124L764 128L760 131L755 138L753 146L752 225L720 225L720 225L719 148L717 139L714 133L709 128L704 126L695 123L687 123L678 126L673 128L668 134L665 139L663 148L662 225L630 225L630 94ZM845 94L881 94L881 94L914 186L915 185L948 94L948 94L982 94L982 94L981 96L905 280L903 285L903 286L869 286L868 286L895 224L896 222L896 222L845 94ZM395 123L392 124L389 125L385 126L383 127L380 129L377 131L374 134L372 137L371 140L369 144L368 146L367 150L366 156L365 160L366 166L366 170L367 174L369 179L371 182L373 185L375 188L377 190L382 194L384 195L388 197L393 198L397 199L401 199L405 198L408 198L411 197L414 195L418 193L420 192L423 189L426 186L428 183L429 180L431 176L432 172L433 166L433 160L433 156L432 152L432 148L430 142L428 139L426 136L422 132L419 130L416 128L412 126L410 125L406 124L402 123L398 123ZM542 123L539 124L535 125L532 126L528 128L526 129L523 132L521 134L519 136L517 140L515 142L514 146L513 150L512 156L512 164L513 171L514 175L515 178L517 182L518 184L520 186L523 190L526 192L529 194L534 197L538 198L540 198L544 199L548 199L552 198L556 197L559 196L562 195L566 192L568 190L570 188L572 186L574 182L576 180L577 176L578 172L579 168L580 163L580 160L579 155L579 152L578 148L577 144L575 142L574 140L572 136L570 134L568 131L565 129L563 128L560 126L556 125L552 124L549 123L545 123Z"
+        ></path>
+        <path
+          fill="#10b981"
+          fill-rule="evenodd"
+          d="M128 114L128 114L128 114L235 114L235 114L235 225L235 225L206 225L206 225L205 225L205 145L205 145L128 145L128 144ZM976 188L980 187L984 187L988 188L991 190L992 191L994 192L996 195L998 198L999 200L1000 204L1000 208L999 211L998 215L997 217L995 219L994 220L990 223L987 224L984 225L979 225L976 225L974 224L971 223L968 222L965 219L962 216L961 212L960 208L960 205L960 202L961 200L963 196L965 194L968 191L971 189L974 188Z"
+        ></path>
+      </symbol>
+    </svg>
+    <canvas id="gl" aria-label="A 3D academy building you walk through by scrolling" role="img"></canvas>
+    <div id="load">
+      <svg viewBox="0 0 1000 285.9" aria-label="Gradmy"><use href="#gm"></use></svg>
+      <div id="bar"><i></i></div>
+      <p>Preparing the academy…</p>
+    </div>
+    <header>
+      <button class="logo" id="home" aria-label="Back to the start of the tour">
+        <svg viewBox="0 0 1000 285.9"><use href="#gm"></use></svg>
+      </button>
+      <button class="pill" id="skip">Skip tour</button>
+      <button class="pill" id="snd" aria-pressed="false">Sound off</button>
+    </header>
+    <div id="intro">
+      <h1>STEP INSIDE GRADMY</h1>
+      <p>Where learning meets real-world execution.</p>
+      <button class="cta" id="enter">ENTER THE ACADEMY</button>
+    </div>
+
+    <section class="card" data-a="0.75" data-b="3.6">
+      <h2>LEARN BY UNDERSTANDING. GROW BY BUILDING.</h2>
+      <p>At GRADMY, learning goes beyond watching tutorials or understanding theoretical concepts.</p>
+      <p>
+        Students understand the fundamentals, explore technologies, and apply their knowledge through practical
+        assignments and real-world development tasks.
+      </p>
+      <p>Our learning environment encourages experimentation, collaboration, and hands-on experience.</p>
+    </section>
+    <section class="card" data-a="4.3" data-b="6.6">
+      <h2>Practical work, tasks and mentorship</h2>
+      <p>Learning does not stop at theory. Mentors actively guide students.</p>
+      <div class="pts">
+        <button data-hs="m1">01 · Practical Tasks</button>
+        <button data-hs="m2">02 · Mentor Guidance</button>
+        <button data-hs="m3">03 · Collaborative Thinking</button>
+        <button data-hs="m4">04 · Build &amp; Implement</button>
+      </div>
+    </section>
+    <section class="card dark" data-a="7.35" data-b="8.55">
+      <h2>BEHIND THE LEARNING. BEHIND THE INNOVATION.</h2>
+      <p>Discover the technology initiative behind GRADMY.</p>
+    </section>
+    <section class="card" id="conn" data-a="13.6" data-b="15.9">
+      <h2>ONE VISION. TWO CONNECTED INITIATIVES.</h2>
+      <p>GRADMY is the learning and career-development initiative of Digol Technologies.</p>
+      <p>
+        While GRADMY focuses on developing skilled individuals through structured learning, mentorship, and practical
+        execution, Digol Technologies brings technology, innovation, and real-world development together.
+      </p>
+      <p>
+        Together, they create an environment where learning is supported by practical thinking, implementation, and
+        exposure to real-world challenges.
+      </p>
+    </section>
+    <section class="card" id="final" data-a="16.6" data-b="99">
+      <h2>YOUR JOURNEY STARTS HERE.</h2>
+      <p>Learn. Build. Create. Grow.</p>
+      <div class="row">
+        <a class="b cta" href="/#courses">EXPLORE COURSES</a>
+        <a class="b cta alt" href="/#book">JOIN GRADMY</a>
+      </div>
+    </section>
+
+    <div id="hsw"></div>
+    <aside id="info" aria-live="polite"><button aria-label="Close">×</button><h3></h3><p></p></aside>
+    <nav id="prog" aria-label="Tour progress"></nav>
+    <div id="hint">Scroll to continue</div>
+    <div id="mac">
+      <div class="sl" data-a="0" data-b="10.9">
+        <img class="dg" alt="Digol: Software, AI, Solutions" />
+        <h2>Technology. Innovation. Execution.</h2>
+        <p>Digol Technologies is the technology and innovation initiative behind GRADMY.</p>
+        <p>
+          We focus on developing digital solutions, building technology-driven products, and helping businesses
+          transform their ideas into practical solutions.
+        </p>
+      </div>
+      <div class="sl" data-a="10.9" data-b="12">
+        <p class="eyebrow">WHAT WE DO</p>
+        <ul class="areas">
+          <li>Custom Software Development</li>
+          <li>Web &amp; App Development</li>
+          <li>AI Automation &amp; SaaS Development</li>
+          <li>Digital Transformation</li>
+        </ul>
+      </div>
+      <div class="sl" data-a="12" data-b="99">
+        <img class="dg" alt="Digol: Software, AI, Solutions" />
+        <h2>Behind the Ideas. Building What's Next.</h2>
+        <p>Keep scrolling to see how Digol Technologies and GRADMY fit together.</p>
+      </div>
+    </div>
+    <div id="plain" role="dialog" aria-label="About Gradmy, text version">
+      <div class="top">
+        <button id="back">Start the tour</button>
+        <a href="/#courses">Explore courses</a>
+        <a href="/#book">Join Gradmy</a>
+      </div>
+      <article></article>
+    </div>
+    <div id="space"></div>
+
+    <script is:inline>
+      /* works with or without 3D */
+      const $=id=>document.getElementById(id), $$=s=>[...document.querySelectorAll(s)];
+      $('home').onclick=()=>scrollTo({top:0,behavior:'instant'});
+      const HOTS={
+       pc:['Practical development','At every computer, students write and run real code: they build a feature, test it, fix what breaks and try again.'],
+       board:['Theoretical concepts','The whiteboard is where ideas are explained first: how a program flows, how a system is put together, and why.'],
+       proj:['Programming demonstrations','The projector shows code being written step by step, so students can follow the thinking and then repeat it themselves.'],
+       teach:['Our learning approach','Understand the fundamentals, explore the technology, then apply it through assignments and real development tasks.'],
+       m1:['01 – Practical Tasks','Students receive assignments and development tasks based on what they learn. They apply their knowledge and work towards building functional solutions.'],
+       m2:['02 – Mentor Guidance','When students face difficulties, misunderstandings, or technical challenges, mentors help them understand the problem and guide them towards the right solution.'],
+       m3:['03 – Collaborative Thinking','Students are encouraged to share ideas, discuss approaches, solve problems, and learn from one another.'],
+       m4:['04 – Build & Implement','Learning becomes meaningful when ideas turn into working projects. Students get opportunities to implement what they learn through practical execution.']};
+      window.HOTS=HOTS;
+      {const art=$('plain').querySelector('article'),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;art.append(e)};
+       el('h1','About GRADMY');
+       $$('.card:not(#final)').forEach(c=>{[...c.children].forEach(n=>{if(n.tagName==='H2'||n.tagName==='P')el(n.tagName==='H2'?'h2':'p',n.textContent)});if(c.querySelector('.pts'))['m1','m2','m3','m4'].forEach(k=>{el('h3',HOTS[k][0]);el('p',HOTS[k][1])});
+        if(c.classList.contains('dark')){el('h2','Digol Technologies');el('p','Technology. Innovation. Execution.');$$('#mac .sl p:not(.eyebrow)').slice(0,2).forEach(p=>el('p',p.textContent));$$('.areas li').forEach(l=>el('h3',l.textContent));el('p',"Behind the Ideas. Building What's Next.")}});
+       el('h2','Two connected initiatives');el('h3','GRADMY');el('p','Learning, Technical Skills, Mentorship, Practical Projects, Career Development.');el('h3','DIGOL TECHNOLOGIES');el('p','Technology, Innovation, Software Development, Digital Solutions, Real-World Execution.');
+       el('h2','Your journey starts here');el('p','Learn. Build. Create. Grow.');el('h2','Our vision');el('p','A future where every talented student and fresh graduate gets the right mentorship, modern tech skills, and real project experience to step into a rewarding IT career with confidence.');el('h2','Our mission');el('p','To bridge the gap between classroom theory and industry reality by giving students and freshers what we wished we had when we started: step-by-step mentorship, practical AI-ready training, and real project experience they can proudly stand behind so they can learn, build, and grow.');
+       el('h3','Visit us');el('p','Central Hub, 100 Feet Road, Indira Gandhi Marg, Anand, Gujarat 388001');el('p','+91 98796 62889 · gradmy1@gmail.com · gradmy.academy');
+       for(const[t,u]of[['Website','https://gradmy.academy/'],['Instagram','https://www.instagram.com/gradmy_/'],['Facebook','https://www.facebook.com/profile.php?id=61569656754781'],['LinkedIn','https://www.linkedin.com/company/gradmy-academy']]){const a=document.createElement('a');a.href=u;a.textContent=t;a.target='_blank';a.rel='noopener';a.style.cssText='margin-right:18px;color:#1d4ed8';art.append(a)}}
+      const plain=on=>{$('plain').classList.toggle('on',on);dispatchEvent(new Event('plain'));(on?$('back'):$('skip')).focus()};
+      $('skip').onclick=()=>plain(true);$('back').onclick=()=>plain(false);
+      window.noTour=()=>{$('load').classList.add('bye');$('back').hidden=true;$('skip').hidden=true;$('snd').hidden=true;$('intro').hidden=true;plain(true)};
+      setTimeout(()=>{if(!window.built)window.noTour()},60000);
+      /* quiet room tone, off until asked for */
+      {let ac,g;$('snd').onclick=async()=>{const on=$('snd').getAttribute('aria-pressed')!=='true';try{if(!ac){ac=new AudioContext();g=ac.createGain();g.gain.value=0;g.connect(ac.destination);
+       const n=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=n.getChannelData(0);let v=0;for(let i=0;i<d.length;i++){v=(v+(Math.random()*2-1)*.02)/1.02;d[i]=v*2.4}
+       const s=ac.createBufferSource();s.buffer=n;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=420;s.connect(f).connect(g);s.start();
+       for(const hz of[110,164.8,220]){const o=ac.createOscillator(),og=ac.createGain();o.frequency.value=hz;og.gain.value=.028;o.connect(og).connect(g);o.start()}}
+       await ac.resume();g.gain.setTargetAtTime(on?.55:0,ac.currentTime,.4);$('snd').setAttribute('aria-pressed',on);$('snd').textContent=on?'Sound on':'Sound off'}catch(e){}}}
+    </script>
+    <div id="say" aria-live="polite"></div>
+    <script is:inline src="/scripts/about/people.js"></script>
+    <script is:inline src="/scripts/about/digol.js"></script>
+    <script is:inline>document.querySelectorAll("img.dg").forEach(i=>i.src=window.DIGOL.dark)</script>
+    <script>
+      import '../scripts/about/tour.js';
+    </script>
   </body>
 </html>
