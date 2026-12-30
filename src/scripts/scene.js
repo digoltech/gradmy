@@ -702,7 +702,7 @@ function frame(now){requestAnimationFrame(frame);setOff();const half_=window.__f
  probe(hero,clm);
  const user=px!==null&&(time-last_<5||mouse&&(hotEl||tileHit)),cursor=()=>hotEl?elShape(hotEl):tileHit&&!held?tileShape(tileHit):box(px,py,cd,cd,cd),follow=mouse?cursor:()=>box(px,py,lw,lh,lh);let T0=null,rate=user?17:6;
  /* over the endless steps there is no glass at all: only a button or a word on the page gets one */
- if(pre){const on=intro.st===3&&mouse&&px!==null&&!!hotEl;if(on){T0=cursor();if(g0a<.05)rate=0}g0a=calm?+on:cl(g0a+(on?dt*7:-dt*9));if(!G0.q)T0=box(W/2,-90,20,20,20)}else if(door){g0a=1;T0=box(W/2,H/2,W*.72,H*.8,H*.3);rate=0}
+ if(pre){const on=intro.st===3&&mouse&&px!==null&&!!hotEl;if(on){T0=cursor();if(g0a<.05)rate=0}g0a=calm?+on:cl(g0a+(on?dt*7:-dt*9));if(!G0.q)T0=box(W/2,-90,20,20,20)}else if(door||!G0.q){g0a=1;T0=box(W/2,H/2,W*.72,H*.8,H*.3);rate=0}
  if(T0)flowTo(G0,T0,isIn?0:rate,dt);const c0=mid(G0);lx=c0.x;ly=c0.y;gw=c0.w;gh=c0.h;
  /* while the first glass is a door or the whole world, a second one stays with the mouse */
  const two=mouse&&px!==null&&(door||isIn||grow>.02)&&!tileHit?.stu&&!(tileHit&&tileHit.sk!==undefined)&&(hotEl||!hero||grow>.02)&&scrollY<tops[8][0]+tops[8][1]&&!document.elementFromPoint(px,py)?.closest?.('#shelf');amt=calm?(two?1:0):cl(amt+(two?dt*6:-dt*8));if(two)flowTo(G1,cursor(),amt<.05?0:17,dt);
@@ -721,7 +721,7 @@ function frame(now){requestAnimationFrame(frame);setOff();const half_=window.__f
  /* draw: outside world, inside world only where the glass is, then join them */
  const paint=(t,w)=>{U.world.value=w;R.setRenderTarget(t);R.clear();R.render(blank,ocam);if(intro.st<2)return;R.clearDepth();if(rib&&w)R.render(S,cam);if(bView>.001&&w){R.clearDepth();R.render(Sb,bc)}if((hero&&!(w&&p>=.3))||clm){for(const m of HO)m.visible=m.vis;R.clearDepth();R.render(St,oc)}};
  if(rib)R.shadowMap.needsUpdate=true;const gOn=hero&&!isIn&&portal.visible;if(gOn){RB.scissorTest=false;paint(RB,1)}if(!isIn){RA.scissorTest=false;paint(RA,0);const pad=cv.height*.06,x0=cl(bx0*dpr-pad,0,cv.width),y0=cl(cv.height-by1*dpr-pad,0,cv.height);RB.scissorTest=true;RB.scissor.set(x0,y0,Math.max(1,cl(bx1*dpr+pad,0,cv.width)-x0),Math.max(1,cl(cv.height-by0*dpr+pad,0,cv.height)-y0))}else RB.scissorTest=false;
- if(!gOn)paint(RB,1);X.fr.value=frontOn?1:0;if(frontOn){R.setRenderTarget(RF);R.clear();R.render(Ls,lc)}R.setRenderTarget(null);over_(frontOn&&stuC.root.visible&&intro.st===3&&!(trip.key==='iv'&&trip.t>=1));R.render(post,ocam)}
+ if(!gOn)paint(RB,1);X.fr.value=frontOn?1:0;if(frontOn){R.setRenderTarget(RF);R.clear();R.render(Ls,lc)}R.setRenderTarget(null);over_(frontOn&&stuC.root.visible&&intro.st===3&&!(trip.key==='iv'&&trip.t>=1));R.render(post,ocam);document.documentElement.classList.remove('skip-load')}
 
 size();const prep=async(L,ms)=>{for(const[a,b,t]of L){a.traverse(o=>o.visible===false&&(o.wasOff=true,o.visible=true));R.setRenderTarget(t);try{R.compile(a,b)}catch(e){}a.traverse(o=>o.wasOff&&(o.visible=false,o.wasOff=false))}R.setRenderTarget(null);const t0=performance.now();while(performance.now()-t0<ms&&!R.info.programs.every(q=>!q.isReady||q.isReady()))await new Promise(r=>setTimeout(r,24))};
 await prep([[Ls,lc,RF],[blank,ocam,RA],[post,ocam,null]],9000);window.__load(1);

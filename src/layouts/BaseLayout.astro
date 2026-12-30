@@ -32,6 +32,14 @@ const {
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Host+Grotesk:wght@400;500;600&display=swap"
     />
     {preloadMascot && <link rel="preload" href="/assets/mascot-mesh.json" as="fetch" crossorigin />}
+    {htmlClass === 'load' && (
+      <script is:inline>
+        if (location.hash === '#courses' || location.hash === '#book') {
+          document.documentElement.classList.remove('load');
+          document.documentElement.classList.add('skip-load');
+        }
+      </script>
+    )}
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
