@@ -1,4 +1,5 @@
 ---
+import CourseHeader from '../../components/CourseHeader.astro';
 import CourseLayout from '../../layouts/CourseLayout.astro';
 import { buildGraph } from '../../data/seo';
 
@@ -45,7 +46,7 @@ const schema = buildGraph({
 <CourseLayout title={title} description={description} path={path} schema={schema}>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gm" viewBox="0 0 1000 285.9"><path class="lgb" fill-rule="evenodd" d="M112.6 0.3L117.9 0L126.4 0.1L132.4 0.6L140 1.7L146.5 3.1L153.5 5.1L159 7.1L165.5 10L170.5 12.6L177 16.6L183.5 21.1L188.5 25.2L194 30.1L201.7 37.8L209.2 46.3L210.8 48.3L210.9 48.8L191 67.4L182.5 58.3L178 54.2L172.5 49.7L167.5 46.1L162 42.7L155 39.1L150.5 37.1L145 35.2L139.5 33.7L134.5 32.6L126.4 31.7L120.9 31.5L115.4 31.7L110.9 32.1L104.9 33.2L98.9 34.6L93.9 36.2L88.9 38.2L84.4 40.2L75.4 45.2L70.9 48.2L66.9 51.2L63.3 54.2L59.5 57.8L55.6 61.8L52.7 65.3L49.7 69.4L46.7 73.9L44.6 77.4L42.1 82.4L39.2 89.4L37.1 96.4L35.7 103.4L35.1 107.9L35 111.9L35.2 120.4L36.1 127.4L38.2 136.5L40.7 144.5L44.1 153L48.6 161.5L53.7 169L57.7 174L63.1 179.5L68.4 184.2L75.4 189.2L81.4 192.7L87.9 195.7L94.4 198.2L101.9 200.2L109.9 201.7L114.4 202.2L118.4 202.4L127.4 202.2L135 201.2L142 199.7L151 196.7L158 193.7L165.5 189.7L173 184.7L178.5 180.2L184.7 174L188.7 169L193.4 161.5L194 160.9L194.1 161L194.6 202.6L194.6 203.1L194.2 203.6L189 208.2L186 210.6L178 216.3L171 220.3L161.5 224.8L152 228.2L142 230.8L133.5 232.3L122.4 233.2L111.4 233.2L105.9 232.8L98.4 231.8L88.9 229.8L83.4 228.2L77.4 226.2L72.4 224.2L66.9 221.7L61.8 219.2L55.8 215.7L50.3 212.1L46.3 209.2L37.8 202.2L30.1 194.5L26.6 190.5L22.7 185.5L19.1 180.5L15.6 175L13.1 170.5L10.1 164.5L7.6 158.5L5.6 153L4.1 148L2.6 142L1 132.9L0.6 128.4L0.2 121.4L0.6 109.4L1.1 103.9L2.1 96.9L3.1 91.9L4.7 85.4L7.6 75.9L10.1 69.4L12.2 64.8L14.2 60.8L18.2 53.8L23.6 45.8L27.2 41.3L31.2 36.8L37.8 30.3L43.8 25.2L47.8 22.2L52.3 19.1L57.3 16.1L62.8 13.2L68.4 10.6L74.4 8.1L78.9 6.6L89.4 3.6L99.9 1.6L107.4 0.6ZM579.4 53.8L580.1 53.6L611.7 53.6L612.2 53.8L612.3 224.6L612.2 224.9L611.7 225.1L579.6 225.1L579.4 224.6L579.4 207.1L579.1 206.5L577.7 208.6L574.3 212.6L571.6 215.2L567.6 218.3L564.6 220.2L559.6 222.8L556.1 224.2L552.6 225.3L545.1 226.8L539.6 227.2L535.1 227.2L529.5 226.7L526.5 226.3L522 225.2L517.5 223.8L512.5 221.6L506.5 218.2L503 215.7L500.5 213.6L497 210.3L492.8 205.6L489.3 200.6L486.8 196L483.8 189.5L481.3 182L479.9 175.5L478.8 167.5L478.7 161.5L478.8 154L479.8 146L481.3 139L483.3 132.9L486.3 125.9L489.9 119.9L492.4 116.4L494.9 113.4L499.5 108.8L502.5 106.3L506 103.8L511.5 100.7L514.5 99.2L518.5 97.7L521.5 96.8L526 95.7L529 95.2L534.1 94.7L541.1 94.8L548.6 95.8L555.6 97.7L559.6 99.2L562.6 100.7L568.6 104.2L573.8 108.4L576.8 111.4L579.1 114.2L579.4 113.4ZM252.9 93.9L284.7 93.8L285 94.4L285 114.4L285.2 115.2L290.1 108.9L293.7 105.2L298.2 101.7L302.2 99.2L307.7 96.8L312.7 95.2L319.2 94.2L324.2 94L324.5 94.4L324.5 127.4L324.3 127.9L309.2 128.3L303.7 129.3L299.2 130.9L295.7 132.8L292.1 136L289.5 139.5L288 142.5L287.1 145L286 149L285.5 152L285.1 158L285 223.6L284.7 224.2L253.1 224.2L252.7 223.6L252.6 94.4ZM433.5 93.9L465.4 93.8L465.9 94.4L465.9 224.6L465.4 225.1L433.9 225.1L433.4 225L433.2 224.6L433.2 207.6L433.1 207.1L432.9 206.9L430 210.6L426.9 213.7L423.4 216.7L419.9 219.1L415.4 221.7L411.9 223.3L407.9 224.7L401.9 226.2L398.3 226.8L392.3 227.2L387.8 227.2L382.8 226.7L377.8 225.8L373.8 224.7L368.3 222.7L364.3 220.7L359.3 217.7L354.8 214.2L349.8 209.4L346.1 205.1L342.6 200.1L339.1 193.5L336.7 187.5L334.6 180.5L333.1 173L332.5 168L332.3 160L332.6 152L333.6 145L335.6 137L338.1 129.9L341.1 123.9L344.2 118.9L347.2 114.9L349 112.9L354.3 107.8L356.8 105.8L360.3 103.4L363.8 101.3L366.8 99.8L373.3 97.3L379.3 95.8L386.3 94.8L393.8 94.7L399.8 95.3L406.9 96.8L412.4 98.7L415.9 100.3L419.4 102.2L424.4 105.7L429 109.9L432.9 114.6L433.2 113.9L433.2 94.4ZM630.1 93.9L662 93.9L662.3 94.4L662.3 111.4L662.7 111.7L666.8 107.3L671.8 103.3L677.8 99.8L681.3 98.3L684.3 97.2L690.3 95.7L693.8 95.2L698.8 95L706.8 95.2L713.3 96.3L718.8 97.8L722.8 99.3L727.8 101.7L731.8 104.3L734.9 106.7L739.4 111.1L742 114.4L744.9 118.8L745.4 119.2L747.8 115.4L750.2 112.4L754.1 108.4L757.9 105.2L762.4 102.2L766.9 99.8L771.9 97.8L777.4 96.2L782.9 95.3L788.4 94.9L795.9 95.2L799.9 95.7L805 96.8L810 98.3L814.5 100.2L820 103.3L824 106.2L827.5 109.5L830.1 112.4L833.7 117.4L835.6 120.9L837.7 125.4L839.2 129.9L840.6 136L841.7 144L841.8 148.5L841.8 224.6L841.6 225.1L810 225.1L809.5 224.9L809.3 154L809.1 148.5L808 143L806.7 139L804.6 135L803.6 133.5L801.5 131L798.4 128.3L796.9 127.3L793.9 125.7L789.9 124.3L784.4 123.3L780.9 123.2L776.9 123.3L771.9 124.2L767.4 125.8L763.9 127.8L761.9 129.3L760.1 130.9L757.3 134.5L755.3 138L753.8 142L752.7 146.5L752.2 152.5L752.1 224.6L751.9 225.1L720.3 225.1L719.8 224.9L719.7 224.6L719.7 153L719.4 148.5L718.5 143.5L717 139L715 135L713.5 132.9L711.8 131L708.8 128.3L707.3 127.3L704.3 125.7L700.3 124.3L694.8 123.3L691.3 123.2L687.3 123.3L681.8 124.3L677.8 125.8L675.8 126.7L673.3 128.3L670.3 131L668.1 133.5L667.1 135L665 139L663.6 143L662.6 148L662.3 153.5L662.2 224.7L661.7 225.1L630.2 225.1L629.9 224.6L629.9 94.4ZM844.9 93.9L880.6 93.8L881.1 94L914.1 186L914.8 185L947.7 94.3L948.2 93.8L982 93.9L982.1 94.4L981.3 96.4L905.3 280.2L903.2 285.2L902.6 285.8L869.1 285.8L868.5 285.7L895.2 224.1L896 222.1L896 221.6L844.9 94.4ZM395.3 123.4L392.3 123.8L388.8 124.8L384.8 126.3L382.8 127.4L379.8 129.3L377.3 131.3L374.1 134.5L372.2 137L370.6 139.5L368.6 143.5L367.6 146L366.6 149.5L365.6 156L365.4 160.5L365.6 165.5L366.2 169.5L367.1 173.5L369.2 179L370.7 182L372.7 185L374.7 187.5L377.3 190.2L381.8 193.7L384.3 195.1L387.8 196.7L393.3 198.2L397.3 198.7L401.4 198.7L405.4 198.2L407.9 197.6L410.9 196.7L414.4 195.2L417.9 193.2L419.9 191.7L422.9 188.9L425.5 186L427.6 183L429.4 179.5L431.1 175.5L432.1 172L433.1 165.5L433.2 160.5L433.1 156L432.5 152L431.6 148L429.5 142.5L427.6 139L425.6 136L421.9 131.9L419.4 129.8L416.4 127.8L412.4 125.8L409.9 124.8L405.9 123.8L402.4 123.3L398.3 123.2ZM541.6 123.4L539.1 123.8L535.1 124.8L532.5 125.7L528.5 127.7L526 129.4L523 131.8L520.9 134L518.9 136.5L516.9 139.5L515.4 142.5L513.8 146.5L512.8 150L511.9 156.5L511.9 164.5L512.8 171L514 175L515.3 178.5L516.8 181.5L518.3 184L519.8 186L523 189.6L526 192.2L529 194.2L534.1 196.6L537.6 197.7L540.1 198.3L544.1 198.7L548.1 198.6L551.6 198.2L555.6 197.3L558.6 196.2L561.6 194.7L565.6 192.2L568.1 190.1L569.7 188.5L572.2 185.5L574.2 182.5L575.8 179.5L577.2 176L578.3 172.5L579.2 167.5L579.5 163L579.6 160L579.3 155L578.8 151.5L577.8 147.5L576.7 144.5L575.3 141.5L574.3 139.5L572.3 136.5L570.3 134L567.6 131.3L565.1 129.3L562.6 127.7L560.1 126.4L556.1 124.8L552.1 123.8L548.6 123.3L544.6 123.2Z"/><path fill="#10b981" d="M127.7 114.4L127.9 114.1L128.4 114.1L234.6 114.1L235.1 114.4L235.1 224.6L234.7 225.1L206.1 225.1L205.6 224.9L205.4 224.6L205.3 145L205.1 144.8L127.9 144.8L127.7 144.5ZM975.8 187.5L979.7 187.2L983.7 187.4L987.7 188.4L990.7 189.9L992.2 190.8L994.2 192.5L996.4 195L997.9 197.5L999 200.1L999.8 204.1L999.9 207.6L999.3 211.1L998 214.6L996.9 216.6L995.3 218.6L993.7 220.2L990.2 222.7L986.7 224.2L984.2 224.8L979.2 225.1L975.7 224.7L973.7 224.2L971.2 223.3L968.2 221.7L965.1 219.1L962.5 215.6L961 212.1L960.1 208.1L960.1 204.6L960.5 201.6L961 200.1L962.6 196.5L964.7 193.7L967.7 190.9L971.2 188.9L974.2 187.9Z"/></symbol></svg>
 <canvas id="c" aria-label="A cafe website standing in 3D, with search results, a video, an ad and a message around it. Red balls are visitors who travel from each one to the website. As you scroll each channel is added, and a report compares them. Then a keyboard of tools, one key for each."></canvas>
-<header><a class="mark" href="/" aria-label="Gradmy, home page"><svg class="lgo" viewBox="0 0 1000 285.9" aria-hidden="true"><use href="#gm"/></svg><small>TECH • LEARN • GROW</small></a><nav aria-label="Page"><a href="#build">What you build</a><a href="#keys">Tools</a><a href="#grow">Projects</a><a href="#jobs">Careers</a><a href="#ask">Questions</a></nav><a class="btn" href="#book">Book a free demo</a></header>
+<CourseHeader />
 <main>
 <section id="top"><div class="in"><div class="say"><h1 class="lng">Advanced Digital Marketing</h1><p class="lede">Search, content, ads and follow-up, planned together for one goal. This is the complete marketing course.</p><div class="row"><a class="btn" href="#book">Book a free demo</a></div><p class="tip" id="tip">Press a channel to send visitors to the website.</p></div><dl class="facts"><div><dt>Duration</dt><dd>6 months</dd></div><div><dt>Practice</dt><dd>Live projects</dd></div><div><dt>AI tools</dt><dd>Part of the course</dd></div><div><dt>Support</dt><dd>1:1 mentorship</dd></div><div><dt>At the end</dt><dd>Certificate</dd></div></dl></div></section>
 <section id="build" class="on-blue"><div class="in"><ol id="steps"></ol><div id="chips" role="group" aria-label="Steps of the project"></div></div></section>
@@ -67,220 +68,57 @@ const schema = buildGraph({
     <li>Measure leads, conversions and campaign performance.</li>
     <li>Present campaign insights and recommendations.</li>
   </ul></div>
-  <div><b>Course map:</b><ul>
-    <li><b>Phase 1 (Weeks 1–4):</b> Digital Marketing Foundations — Marketing fundamentals, branding and website foundations</li>
-    <li><b>Phase 2 (Weeks 5–8):</b> Search Engine Optimisation — SEO research, on-page, technical and off-page optimisation</li>
-    <li><b>Phase 3 (Weeks 9–14):</b> Content &amp; Social Media — Content strategy, copywriting, social media and creative production</li>
-    <li><b>Phase 4 (Weeks 15–18):</b> Paid Advertising — Meta Ads and Google Ads campaign planning and optimisation</li>
-    <li><b>Phase 5 (Weeks 19–23):</b> Marketing Channels &amp; Measurement — Email, WhatsApp, analytics, conversion optimisation and automation</li>
-    <li><b>Phase 6 (Week 24):</b> Capstone — Integrated campaign planning, execution and presentation</li>
-  </ul></div>
 </div></div>
 <div id="syllabus" class="flow">
-<p class="syl-phase">Phase 1 · Digital Marketing Foundations</p>
-<details open><summary>Week 1 · Introduction to Digital Marketing<span>Digital marketing strategy</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Digital Marketing and key concepts</td><td>Research examples of Introduction to Digital Marketing in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Digital marketing strategy</td></tr>
-</tbody></table></details>
-<details><summary>Week 2 · Marketing Fundamentals<span>Customer persona</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Marketing Fundamentals and key concepts</td><td>Research examples of Marketing Fundamentals in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Customer persona</td></tr>
-</tbody></table></details>
-<details><summary>Week 3 · Branding &amp; Positioning<span>Brand identity plan</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Branding &amp; Positioning and key concepts</td><td>Research examples of Branding &amp; Positioning in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Brand identity plan</td></tr>
-</tbody></table></details>
-<details><summary>Week 4 · Website &amp; Landing Page Basics<span>Marketing landing page</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Website &amp; Landing Page Basics and key concepts</td><td>Research examples of Website &amp; Landing Page Basics in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Marketing landing page</td></tr>
-</tbody></table></details>
-<p class="syl-phase">Phase 2 · Search Engine Optimisation</p>
-<details><summary>Week 5 · SEO Fundamentals<span>Website SEO audit</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>SEO concepts, search intent and ranking factors</td><td>Analyse search results for a target topic</td></tr>
-<tr><td>2</td><td>Keyword research and keyword mapping</td><td>Build a keyword list and map keywords to pages</td></tr>
-<tr><td>3</td><td>Page optimisation: titles, headings and content</td><td>Optimise a sample web page</td></tr>
-<tr><td>4</td><td>Technical or off-page SEO techniques</td><td>Run a focused site/backlink audit</td></tr>
-<tr><td>5</td><td>SEO measurement and review</td><td>Project: Website SEO audit</td></tr>
-</tbody></table></details>
-<details><summary>Week 6 · On-Page SEO<span>Optimised web pages</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>SEO concepts, search intent and ranking factors</td><td>Analyse search results for a target topic</td></tr>
-<tr><td>2</td><td>Keyword research and keyword mapping</td><td>Build a keyword list and map keywords to pages</td></tr>
-<tr><td>3</td><td>Page optimisation: titles, headings and content</td><td>Optimise a sample web page</td></tr>
-<tr><td>4</td><td>Technical or off-page SEO techniques</td><td>Run a focused site/backlink audit</td></tr>
-<tr><td>5</td><td>SEO measurement and review</td><td>Project: Optimised web pages</td></tr>
-</tbody></table></details>
-<details><summary>Week 7 · Technical SEO<span>Technical SEO audit</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>SEO concepts, search intent and ranking factors</td><td>Analyse search results for a target topic</td></tr>
-<tr><td>2</td><td>Keyword research and keyword mapping</td><td>Build a keyword list and map keywords to pages</td></tr>
-<tr><td>3</td><td>Page optimisation: titles, headings and content</td><td>Optimise a sample web page</td></tr>
-<tr><td>4</td><td>Technical or off-page SEO techniques</td><td>Run a focused site/backlink audit</td></tr>
-<tr><td>5</td><td>SEO measurement and review</td><td>Project: Technical SEO audit</td></tr>
-</tbody></table></details>
-<details><summary>Week 8 · Off-Page SEO &amp; Link Building<span>Backlink strategy</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>SEO concepts, search intent and ranking factors</td><td>Analyse search results for a target topic</td></tr>
-<tr><td>2</td><td>Keyword research and keyword mapping</td><td>Build a keyword list and map keywords to pages</td></tr>
-<tr><td>3</td><td>Page optimisation: titles, headings and content</td><td>Optimise a sample web page</td></tr>
-<tr><td>4</td><td>Technical or off-page SEO techniques</td><td>Run a focused site/backlink audit</td></tr>
-<tr><td>5</td><td>SEO measurement and review</td><td>Project: Backlink strategy</td></tr>
-</tbody></table></details>
-<p class="syl-phase">Phase 3 · Content &amp; Social Media</p>
-<details><summary>Week 9 · Content Marketing<span>Content strategy</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Audience research, messaging and content goals</td><td>Create an audience and message brief</td></tr>
-<tr><td>2</td><td>Content formats, topics and editorial planning</td><td>Prepare topic ideas and content outline</td></tr>
-<tr><td>3</td><td>Writing, storytelling and calls to action</td><td>Draft a blog, caption or campaign copy</td></tr>
-<tr><td>4</td><td>Editing, SEO and content distribution</td><td>Edit and optimise the draft</td></tr>
-<tr><td>5</td><td>Review and publish-ready delivery</td><td>Project: Content strategy</td></tr>
-</tbody></table></details>
-<details><summary>Week 10 · Copywriting &amp; Storytelling<span>Marketing copy</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Audience research, messaging and content goals</td><td>Create an audience and message brief</td></tr>
-<tr><td>2</td><td>Content formats, topics and editorial planning</td><td>Prepare topic ideas and content outline</td></tr>
-<tr><td>3</td><td>Writing, storytelling and calls to action</td><td>Draft a blog, caption or campaign copy</td></tr>
-<tr><td>4</td><td>Editing, SEO and content distribution</td><td>Edit and optimise the draft</td></tr>
-<tr><td>5</td><td>Review and publish-ready delivery</td><td>Project: Marketing copy</td></tr>
-</tbody></table></details>
-<details><summary>Week 11 · Social Media Strategy<span>Social media calendar</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Platform features, audience and business use cases</td><td>Audit three relevant brand accounts</td></tr>
-<tr><td>2</td><td>Profile setup, positioning and content pillars</td><td>Optimise a sample business profile</td></tr>
-<tr><td>3</td><td>Content formats, publishing and engagement</td><td>Create platform-specific content ideas</td></tr>
-<tr><td>4</td><td>Community management and growth practices</td><td>Prepare an engagement and growth plan</td></tr>
-<tr><td>5</td><td>Performance review and next steps</td><td>Project: Social media calendar</td></tr>
-</tbody></table></details>
-<details><summary>Week 12 · Social Media Management<span>Brand social profiles</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Platform features, audience and business use cases</td><td>Audit three relevant brand accounts</td></tr>
-<tr><td>2</td><td>Profile setup, positioning and content pillars</td><td>Optimise a sample business profile</td></tr>
-<tr><td>3</td><td>Content formats, publishing and engagement</td><td>Create platform-specific content ideas</td></tr>
-<tr><td>4</td><td>Community management and growth practices</td><td>Prepare an engagement and growth plan</td></tr>
-<tr><td>5</td><td>Performance review and next steps</td><td>Project: Brand social profiles</td></tr>
-</tbody></table></details>
-<details><summary>Week 13 · Graphic Design for Marketing<span>Social media creatives</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Graphic Design for Marketing and key concepts</td><td>Research examples of Graphic Design for Marketing in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Social media creatives</td></tr>
-</tbody></table></details>
-<details><summary>Week 14 · Video Marketing &amp; Reels<span>Promotional video</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Video Marketing &amp; Reels and key concepts</td><td>Research examples of Video Marketing &amp; Reels in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Promotional video</td></tr>
-</tbody></table></details>
-<p class="syl-phase">Phase 4 · Paid Advertising</p>
-<details><summary>Week 15 · Meta Ads Fundamentals<span>First ad campaign</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Advertising platform structure and campaign objectives</td><td>Explore campaign setup and objectives</td></tr>
-<tr><td>2</td><td>Audience research, targeting and placements</td><td>Build an audience targeting plan</td></tr>
-<tr><td>3</td><td>Ad copy, creative formats and landing-page fit</td><td>Create sample ad copy and creatives</td></tr>
-<tr><td>4</td><td>Budgeting, bidding and campaign setup</td><td>Draft a campaign structure and budget</td></tr>
-<tr><td>5</td><td>Measurement, optimisation and review</td><td>Project: First ad campaign</td></tr>
-</tbody></table></details>
-<details><summary>Week 16 · Meta Ads Advanced<span>Lead generation campaign</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Advertising platform structure and campaign objectives</td><td>Explore campaign setup and objectives</td></tr>
-<tr><td>2</td><td>Audience research, targeting and placements</td><td>Build an audience targeting plan</td></tr>
-<tr><td>3</td><td>Ad copy, creative formats and landing-page fit</td><td>Create sample ad copy and creatives</td></tr>
-<tr><td>4</td><td>Budgeting, bidding and campaign setup</td><td>Draft a campaign structure and budget</td></tr>
-<tr><td>5</td><td>Measurement, optimisation and review</td><td>Project: Lead generation campaign</td></tr>
-</tbody></table></details>
-<details><summary>Week 17 · Google Ads Fundamentals<span>Search ad campaign</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Advertising platform structure and campaign objectives</td><td>Explore campaign setup and objectives</td></tr>
-<tr><td>2</td><td>Audience research, targeting and placements</td><td>Build an audience targeting plan</td></tr>
-<tr><td>3</td><td>Ad copy, creative formats and landing-page fit</td><td>Create sample ad copy and creatives</td></tr>
-<tr><td>4</td><td>Budgeting, bidding and campaign setup</td><td>Draft a campaign structure and budget</td></tr>
-<tr><td>5</td><td>Measurement, optimisation and review</td><td>Project: Search ad campaign</td></tr>
-</tbody></table></details>
-<details><summary>Week 18 · Google Ads Advanced<span>Conversion optimisation</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Advertising platform structure and campaign objectives</td><td>Explore campaign setup and objectives</td></tr>
-<tr><td>2</td><td>Audience research, targeting and placements</td><td>Build an audience targeting plan</td></tr>
-<tr><td>3</td><td>Ad copy, creative formats and landing-page fit</td><td>Create sample ad copy and creatives</td></tr>
-<tr><td>4</td><td>Budgeting, bidding and campaign setup</td><td>Draft a campaign structure and budget</td></tr>
-<tr><td>5</td><td>Measurement, optimisation and review</td><td>Project: Conversion optimisation</td></tr>
-</tbody></table></details>
-<p class="syl-phase">Phase 5 · Marketing Channels &amp; Measurement</p>
-<details><summary>Week 19 · Email Marketing<span>Email automation flow</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Channel fundamentals, consent and use cases</td><td>Map a customer communication journey</td></tr>
-<tr><td>2</td><td>Audience segmentation and message planning</td><td>Create audience segments</td></tr>
-<tr><td>3</td><td>Campaign content and workflow design</td><td>Draft a campaign sequence</td></tr>
-<tr><td>4</td><td>Automation, testing and delivery checks</td><td>Build and test a sample workflow</td></tr>
-<tr><td>5</td><td>Metrics, compliance and review</td><td>Project: Email automation flow</td></tr>
-</tbody></table></details>
-<details><summary>Week 20 · WhatsApp Marketing &amp; Automation<span>WhatsApp campaign</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Channel fundamentals, consent and use cases</td><td>Map a customer communication journey</td></tr>
-<tr><td>2</td><td>Audience segmentation and message planning</td><td>Create audience segments</td></tr>
-<tr><td>3</td><td>Campaign content and workflow design</td><td>Draft a campaign sequence</td></tr>
-<tr><td>4</td><td>Automation, testing and delivery checks</td><td>Build and test a sample workflow</td></tr>
-<tr><td>5</td><td>Metrics, compliance and review</td><td>Project: WhatsApp campaign</td></tr>
-</tbody></table></details>
-<details><summary>Week 21 · Google Analytics &amp; Tracking<span>Analytics dashboard</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Measurement concepts, KPIs and user journeys</td><td>Choose KPIs for a sample business</td></tr>
-<tr><td>2</td><td>Analytics tools, events and tracking setup</td><td>Create an event and conversion plan</td></tr>
-<tr><td>3</td><td>Reports, dashboards and data interpretation</td><td>Build a simple reporting dashboard</td></tr>
-<tr><td>4</td><td>Identify issues and optimisation opportunities</td><td>Analyse a sample campaign report</td></tr>
-<tr><td>5</td><td>Present findings and recommendations</td><td>Project: Analytics dashboard</td></tr>
-</tbody></table></details>
-<details><summary>Week 22 · Conversion Rate Optimisation<span>Landing page optimisation</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Measurement concepts, KPIs and user journeys</td><td>Choose KPIs for a sample business</td></tr>
-<tr><td>2</td><td>Analytics tools, events and tracking setup</td><td>Create an event and conversion plan</td></tr>
-<tr><td>3</td><td>Reports, dashboards and data interpretation</td><td>Build a simple reporting dashboard</td></tr>
-<tr><td>4</td><td>Identify issues and optimisation opportunities</td><td>Analyse a sample campaign report</td></tr>
-<tr><td>5</td><td>Present findings and recommendations</td><td>Project: Landing page optimisation</td></tr>
-</tbody></table></details>
-<details><summary>Week 23 · Marketing Automation &amp; AI Tools<span>Automated workflow</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Channel fundamentals, consent and use cases</td><td>Map a customer communication journey</td></tr>
-<tr><td>2</td><td>Audience segmentation and message planning</td><td>Create audience segments</td></tr>
-<tr><td>3</td><td>Campaign content and workflow design</td><td>Draft a campaign sequence</td></tr>
-<tr><td>4</td><td>Automation, testing and delivery checks</td><td>Build and test a sample workflow</td></tr>
-<tr><td>5</td><td>Metrics, compliance and review</td><td>Project: Automated workflow</td></tr>
-</tbody></table></details>
-<p class="syl-phase">Phase 6 · Capstone</p>
-<details><summary>Week 24 · Capstone &amp; Client Project<span>Complete marketing campaign</span></summary>
-<table class="syl-tbl"><thead><tr><th>Day</th><th>Learn</th><th>Practice</th></tr></thead><tbody>
-<tr><td>1</td><td>Introduction to Capstone &amp; Client Project and key concepts</td><td>Research examples of Capstone &amp; Client Project in practice</td></tr>
-<tr><td>2</td><td>Audience, business goals and strategy</td><td>Prepare a strategy or planning brief</td></tr>
-<tr><td>3</td><td>Tools, workflow and implementation</td><td>Complete a guided practical exercise</td></tr>
-<tr><td>4</td><td>Review, testing and improvement</td><td>Evaluate the work and make improvements</td></tr>
-<tr><td>5</td><td>Practical application and review</td><td>Project: Complete marketing campaign</td></tr>
-</tbody></table></details>
-<div class="syl-cap">
-  <h3>Capstone Project</h3>
-  <p>Students plan and execute an integrated digital marketing campaign for a real or simulated business. The project should include audience research, a channel strategy, SEO/content work, social media assets, a paid campaign plan, conversion tracking and a final performance report.</p>
-  <p><b>Expected deliverables:</b> Campaign brief, audience persona, keyword and content plan, social media calendar, sample ad creatives, campaign setup plan, analytics/reporting dashboard and final presentation.</p>
-  <p><b>Assessment:</b> Students are assessed through daily practical exercises, weekly projects, review of completed work, the final capstone demonstration and the ability to explain their decisions and results.</p>
-</div>
+<p class="syl-dur">24 weeks</p>
+<details class="syl-phase-acc"><summary>Phase 1 · Digital Marketing Foundations<span>Weeks 1–4 · 4 weeks</span></summary>
+<ul class="syl-weeks">
+<li><b>Week 1 · Introduction to Digital Marketing</b><span>Digital marketing strategy</span></li>
+<li><b>Week 2 · Marketing Fundamentals</b><span>Customer persona</span></li>
+<li><b>Week 3 · Branding &amp; Positioning</b><span>Brand identity plan</span></li>
+<li><b>Week 4 · Website &amp; Landing Page Basics</b><span>Marketing landing page</span></li>
+</ul>
+</details>
+<details class="syl-phase-acc"><summary>Phase 2 · Search Engine Optimisation<span>Weeks 5–8 · 4 weeks</span></summary>
+<ul class="syl-weeks">
+<li><b>Week 5 · SEO Fundamentals</b><span>Website SEO audit</span></li>
+<li><b>Week 6 · On-Page SEO</b><span>Optimised web pages</span></li>
+<li><b>Week 7 · Technical SEO</b><span>Technical SEO audit</span></li>
+<li><b>Week 8 · Off-Page SEO &amp; Link Building</b><span>Backlink strategy</span></li>
+</ul>
+</details>
+<details class="syl-phase-acc"><summary>Phase 3 · Content &amp; Social Media<span>Weeks 9–14 · 6 weeks</span></summary>
+<ul class="syl-weeks">
+<li><b>Week 9 · Content Marketing</b><span>Content strategy</span></li>
+<li><b>Week 10 · Copywriting &amp; Storytelling</b><span>Marketing copy</span></li>
+<li><b>Week 11 · Social Media Strategy</b><span>Social media calendar</span></li>
+<li><b>Week 12 · Social Media Management</b><span>Brand social profiles</span></li>
+<li><b>Week 13 · Graphic Design for Marketing</b><span>Social media creatives</span></li>
+<li><b>Week 14 · Video Marketing &amp; Reels</b><span>Promotional video</span></li>
+</ul>
+</details>
+<details class="syl-phase-acc"><summary>Phase 4 · Paid Advertising<span>Weeks 15–18 · 4 weeks</span></summary>
+<ul class="syl-weeks">
+<li><b>Week 15 · Meta Ads Fundamentals</b><span>First ad campaign</span></li>
+<li><b>Week 16 · Meta Ads Advanced</b><span>Lead generation campaign</span></li>
+<li><b>Week 17 · Google Ads Fundamentals</b><span>Search ad campaign</span></li>
+<li><b>Week 18 · Google Ads Advanced</b><span>Conversion optimisation</span></li>
+</ul>
+</details>
+<details class="syl-phase-acc"><summary>Phase 5 · Marketing Channels &amp; Measurement<span>Weeks 19–23 · 5 weeks</span></summary>
+<ul class="syl-weeks">
+<li><b>Week 19 · Email Marketing</b><span>Email automation flow</span></li>
+<li><b>Week 20 · WhatsApp Marketing &amp; Automation</b><span>WhatsApp campaign</span></li>
+<li><b>Week 21 · Google Analytics &amp; Tracking</b><span>Analytics dashboard</span></li>
+<li><b>Week 22 · Conversion Rate Optimisation</b><span>Landing page optimisation</span></li>
+<li><b>Week 23 · Marketing Automation &amp; AI Tools</b><span>Automated workflow</span></li>
+</ul>
+</details>
+<details class="syl-phase-acc"><summary>Phase 6 · Capstone<span>Week 24 · 1 week</span></summary>
+<ul class="syl-weeks">
+<li><b>Week 24 · Capstone &amp; Client Project</b><span>Complete marketing campaign</span></li>
+</ul>
+</details>
 </div></div></section>
 <section id="ask" class="on-blue free"><div class="wrap even"><div><h2>Before you join</h2><p class="lead">Clear answers for students and parents.</p></div><div id="faq" class="flow">
 <details open><summary>Do I need to know marketing first?</summary><p>It helps, but it is not required. Attend the free demo and we will tell you whether to begin here or with Social Media Marketing.</p></details>
@@ -289,11 +127,11 @@ const schema = buildGraph({
 <details><summary>Do you guarantee a job?</summary><p>No institute can honestly guarantee employment. We prepare you with practical training, live projects, and work that you can show and explain in an interview.</p></details>
 </div></div></section>
 <section id="book" class="on-blue free"><div class="wrap"><div><h2>Try a marketing class for free</h2><p class="lead">Attend one class in Anand, meet the mentors and see how we teach. Then decide whether to join.</p></div>
-<form id="form" class="flow" novalidate><div id="fields" style="display:grid;gap:18px"><p class="for">Advanced Digital Marketing, 6 months</p><label for="name">Full name<input id="name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></label><label for="phone">Phone number<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label><button class="btn" type="submit">Book my free demo class</button><p class="note">Design preview: this form does not send your details yet.</p></div>
+<form id="form" class="flow" novalidate><div id="fields" style="display:grid;gap:18px"><p class="for">Advanced Digital Marketing, 6 months</p><label for="name">Full name<input id="name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></label><label for="phone">Phone number<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="e-phone"><span class="err" id="e-phone"></span></label><button class="btn" type="submit">Book my free demo class</button><p class="note">We’ll call you to confirm your free demo class.</p></div>
 <div id="done" hidden tabindex="-1"><h3 id="hi"></h3><p id="sum"></p><button class="btn" type="button" id="again">Edit my details</button></div></form></div></section>
 </main>
 <a id="next" href="/courses/frontend-development"><span>Next course</span><b>Frontend Development</b><span>13 weeks</span></a>
-<footer id="cfoot"><div class="fb"><a href="/" aria-label="Gradmy, home page"><svg class="lgo" viewBox="0 0 1000 285.9" aria-hidden="true"><use href="#gm"/></svg></a><p>Building Skills. Creating Confidence.</p></div><div><h2>Visit</h2><address>Central Hub, 100 Feet Road, Indira Gandhi Marg, Anand, Gujarat 388001</address></div><div><h2>Talk to us</h2><a href="tel:+919879662889">+91 98796 62889</a><a href="mailto:gradmy1@gmail.com">gradmy1@gmail.com</a><a href="https://gradmy.academy/" target="_blank" rel="noopener">gradmy.academy</a></div><div><h2>Follow</h2><a href="https://www.instagram.com/gradmy_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61569656754781" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/gradmy-academy" target="_blank" rel="noopener">LinkedIn</a></div><nav class="fc" aria-label="All courses"><a href="/courses/social-media-marketing">Social Media Marketing</a><a href="/courses/performance-marketing">Performance Marketing</a><a href="/courses/advanced-digital-marketing" aria-current="page">Advanced Digital Marketing</a><a href="/courses/frontend-development">Frontend Development</a><a href="/courses/backend-development">Backend Development</a><a href="/courses/full-stack-development">Full Stack Development</a><a href="/courses/python-development">Python Development</a><a href="/courses/ai-prompt-engineering">AI Prompt Engineering and AI Skill Development</a></nav><p class="fco">Company: Digol Technologies <span>GST: 24AYXPV8434E1ZQ</span></p></footer>
+<footer id="cfoot"><div class="fb"><a href="/" aria-label="Gradmy, home page"><svg class="lgo" viewBox="0 0 1000 285.9" aria-hidden="true"><use href="#gm"/></svg></a><p>Building Skills. Creating Confidence.</p></div><div><h2>Visit</h2><address>Central Hub, 100 Feet Road, Indira Gandhi Marg, Anand, Gujarat 388001</address></div><div><h2>Talk to us</h2><a href="tel:+919879662889">+91 98796 62889</a><a href="mailto:gradmy1@gmail.com">gradmy1@gmail.com</a><a href="https://gradmy.academy/" target="_blank" rel="noopener">gradmy.academy</a></div><div><h2>Follow</h2><a href="https://www.instagram.com/gradmy_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61569656754781" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/company/gradmy-academy" target="_blank" rel="noopener">LinkedIn</a></div><nav class="fc" aria-label="All courses"><a href="/courses/social-media-marketing">Social Media Marketing</a><a href="/courses/performance-marketing">Performance Marketing</a><a href="/courses/advanced-digital-marketing" aria-current="page">Advanced Digital Marketing</a><a href="/courses/frontend-development">Frontend Development</a><a href="/courses/backend-development">Backend Development</a><a href="/courses/full-stack-development">Full Stack Development</a><a href="/courses/python-development">Python Development</a><a href="/courses/ai-prompt-engineering">AI Prompt Engineering and AI Skill Development</a></nav><p class="fco"><span class="fco-left">Gradmy, an initiative by <a href="https://digoltech.com/" target="_blank" rel="noopener">Digol Technologies</a></span><span class="fco-mid">Copyright &copy; 2026 Digol Technologies</span><span class="fco-right">GST: 24AYXPV8434E1ZQ</span></p></footer>
   <script is:inline src="/scripts/courses/advanced-digital-marketing-data.js"></script>
   <script src="../../scripts/courses/advanced-digital-marketing.js"></script>
 </CourseLayout>

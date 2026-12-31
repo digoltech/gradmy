@@ -31,6 +31,25 @@ const {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Host+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
     />
+    <script is:inline src="/scripts/form-sheet.js"></script>
+    <script is:inline defer src="/scripts/course-lang.js"></script>
+    <style is:global>
+      #syllabus p.syl-dur {
+        margin: 0;
+        padding: 18px 0 16px;
+        border-bottom: 2px solid #ffffff2e;
+        font: 700 clamp(34px, 3.2vw, 52px)/1 Archivo, Arial, sans-serif;
+        font-stretch: 112%;
+        letter-spacing: -0.04em;
+        color: #fff;
+      }
+      @media (max-width: 720px) {
+        #syllabus p.syl-dur {
+          padding: 14px 0 12px;
+          font-size: 30px;
+        }
+      }
+    </style>
   </head>
   <body>
     <slot />
