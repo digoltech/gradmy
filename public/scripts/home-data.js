@@ -88,14 +88,15 @@ $('fletters').innerHTML=COURSES.map(([n],i)=>`<a href="#course-${i}" aria-label=
 gather();
 /* ---- the opening: it loads, then the student asks for a language. Without 3D the question still comes ---- */
 {const L=$('load'),B=[...L.querySelectorAll('.ls i')],root=document.documentElement;history.scrollRestoration='manual';
-document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+const saveLang=l=>{try{sessionStorage.setItem('gradmy-lang',l)}catch(e){}};
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>{saveLang(b.dataset.l);setLang(b.dataset.l)}));
 const skipLoad=root.classList.contains('skip-load')||location.hash==='#courses'||location.hash==='#book';
-if(skipLoad){root.classList.remove('load');L.remove();window.__load=()=>{};const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView({behavior:'instant'})}
+if(skipLoad){root.classList.remove('load');L.remove();window.__load=()=>{};try{const sl=sessionStorage.getItem('gradmy-lang');if(sl==='en'||sl==='hi')setLang(sl)}catch(e){}const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView({behavior:'instant'});else scrollTo(0,0)}
 else{let goal=.12,at=0,t0=performance.now(),asked=false,prev=t0;
 const ask=()=>{if(asked)return;asked=true;L.classList.add('ask');dispatchEvent(new Event('ask'));{const b=L.querySelector('#lbt button');let n=0;const f=setInterval(()=>{/* on a slow computer the buttons appear later, so try until it holds */if(L.contains(document.activeElement)||++n>20)return clearInterval(f);b.focus({preventScroll:true})},400)}};
 const step=()=>{/* real time, so a slow or background tab is not kept waiting */const t=performance.now(),dt=Math.min(1,(t-prev)/1000);prev=t;at+=Math.min(goal-at,dt*Math.max(.25,(goal-at)*3.2));$('lp').textContent=Math.round(at*100);B.forEach((b,i)=>b.style.transform=`scaleY(${Math.max(0,Math.min(1,at*5-i))})`);if(at>.995&&goal>=1){clearInterval(beat);return setTimeout(ask,160)}};const draw=()=>{if(asked)return;step();requestAnimationFrame(draw)},beat=setInterval(()=>{if(performance.now()-prev>220)step()},250);requestAnimationFrame(draw);
 window.__load=g=>{goal=Math.max(goal,g)};setTimeout(()=>{goal=1},14000);if(root.classList.contains('flat'))goal=1;
-const pick=l=>{setLang(l);if(!root.classList.contains('load'))return;root.classList.remove('load');L.classList.add('bye');dispatchEvent(new Event('enter'));setTimeout(()=>L.remove(),700);const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView();else scrollTo(0,0)};
+const pick=l=>{saveLang(l);setLang(l);if(!root.classList.contains('load'))return;root.classList.remove('load');L.classList.add('bye');dispatchEvent(new Event('enter'));setTimeout(()=>L.remove(),700);const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)h.scrollIntoView();else scrollTo(0,0)};
 L.querySelectorAll('#lbt button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.l)));
 L.addEventListener('keydown',e=>{if(e.key==='Tab'){const q=[...L.querySelectorAll('#lbt button')],i=q.indexOf(document.activeElement);e.preventDefault();q[(i+(e.shiftKey?-1:1)+2)%2].focus()}})}}
 }

@@ -38,10 +38,25 @@ const {
     {preloadMascot && <link rel="preload" href="/assets/mascot-mesh.json" as="fetch" crossorigin />}
     {htmlClass === 'load' && (
       <script is:inline>
-        if (location.hash === '#courses' || location.hash === '#book') {
-          document.documentElement.classList.remove('load');
-          document.documentElement.classList.add('skip-load');
-        }
+        (function () {
+          var isBlueHash = location.hash === '#courses' || location.hash === '#book';
+          var skip = isBlueHash;
+          if (!skip && document.referrer) {
+            try {
+              var ref = new URL(document.referrer);
+              if (ref.origin === location.origin && ref.pathname !== '/') skip = true;
+            } catch (e) {}
+          }
+          try {
+            if (!skip && sessionStorage.getItem('gradmy-lang')) skip = true;
+          } catch (e) {}
+          if (skip) {
+            var cl = document.documentElement.classList;
+            cl.remove('load');
+            cl.add('skip-load');
+            if (isBlueHash) cl.add('skip-blue');
+          }
+        })();
       </script>
     )}
   </head>
