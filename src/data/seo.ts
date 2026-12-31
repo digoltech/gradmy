@@ -211,5 +211,7 @@ export const SITE_PAGES = [
   { path: '/', file: 'src/pages/index.astro' },
   { path: '/about', file: 'src/pages/about.astro' },
   { path: '/playground', file: 'src/pages/playground.astro' },
+  { path: '/terms', file: 'src/pages/terms.astro' },
+  { path: '/privacy', file: 'src/pages/privacy.astro' },
   ...COURSE_LINKS.map((c) => ({ path: c.path, file: c.file })),
 ];
